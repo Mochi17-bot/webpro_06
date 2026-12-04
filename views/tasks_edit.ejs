@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/tasks/update/<%= data.id %>" method="post">
+    <p><label>課題名 <input name="title" value="<%= data.title %>" required></label></p>
+    <p><label>授業名 <input name="subject" value="<%= data.subject %>" required></label></p>
+    <p><label>提出期限 <input name="dueDate" value="<%= data.dueDate %>" required></label></p>
+    <p><label>進捗 <input name="status" value="<%= data.status %>" required></label></p>
+    <button type="submit">更新</button>
+  </form>
+  <p><a href="/tasks/<%= data.id %>">詳細に戻る</a></p>
+</body>
+</html>

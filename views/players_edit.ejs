@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/players/update/<%= data.id %>" method="post">
+    <p><label>選手名 <input name="name" value="<%= data.name %>" required></label></p>
+    <p><label>所属チーム <input name="team" value="<%= data.team %>" required></label></p>
+    <p><label>ポジション <input name="position" value="<%= data.position %>" required></label></p>
+    <p><label>背番号 <input name="number" type="number" min="0" step="1" value="<%= data.number %>" required></label></p>
+    <button type="submit">更新</button>
+  </form>
+  <p><a href="/players/<%= data.id %>">詳細に戻る</a></p>
+</body>
+</html>

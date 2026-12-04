@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>課題の新規登録</title>
+</head>
+<body>
+  <h2>課題の新規登録</h2>
+  <form action="/tasks" method="post">
+    <p><label>課題名 <input name="title" required></label></p>
+    <p><label>授業名 <input name="subject" required></label></p>
+    <p><label>提出期限 <input name="dueDate" required></label></p>
+    <p><label>進捗 <input name="status" required></label></p>
+    <button type="submit">登録</button>
+  </form>
+  <p><a href="/tasks">一覧へ戻る</a></p>
+</body>
+</html>

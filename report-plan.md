@@ -30,7 +30,8 @@ flowchart LR
     D["GET /{resource}/:id<br/>詳細画面"]
     E["GET /{resource}/edit/:id<br/>編集画面"]
     U["POST /{resource}/update/:id<br/>更新処理"]
-    C["GET /{resource}/create<br/>新規登録画面"]
+    C["GET /{resource}/create<br/>新規登録へ移動"]
+    F["GET /public/{resource}_new.html<br/>新規登録画面"]
     S["POST /{resource}<br/>新規登録処理"]
     X["POST /{resource}/delete/:id<br/>削除処理"]
 
@@ -41,8 +42,9 @@ flowchart LR
     E -->|戻る| D
     D -->|一覧へ戻る| L
     L -->|新規登録| C
-    C -->|登録| S
-    C -->|戻る| L
+    C --> F
+    F -->|登録| S
+    F -->|戻る| L
     S --> L
     D -->|削除| X
     X --> L
@@ -74,7 +76,7 @@ flowchart LR
 | title | 文字列 | 課題名 |
 | subject | 文字列 | 授業名 |
 | dueDate | 文字列 | 提出期限（例：12月10日） |
-| status | 文字列 | 未着手・進行中・完了 |
+| status | 文字列 | 進捗（例：完了） |
 
 ## 3. 好きな曲管理
 

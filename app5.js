@@ -1,14 +1,11 @@
 "use strict";
 
 const express = require("express");
-const registerReportApps = require("./report-apps");
 const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
-
-registerReportApps(app);
 
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
@@ -178,6 +175,201 @@ app.get("/janken", (req, res) => {
     total: total
   }
   res.render( 'janken', display );
+});
+
+let players = [
+  { id: 1, name: "山田 翔", team: "青葉FC", position: "FW", number: 9 },
+  { id: 2, name: "佐藤 晴", team: "青葉FC", position: "GK", number: 1 },
+];
+
+let nextPlayerId = players.length + 1;
+
+function findPlayerIndex(id) {
+  if (!/^\d+$/.test(id)) return -1;
+  return players.findIndex(row => row.id === Number(id));
+}
+
+function readPlayerForm(body) {
+  const { name, team, position, number } = body;
+  if (![name, team, position, number].every(value => typeof value === "string")) return null;
+  if (!name.trim() || !team.trim() || !position.trim() || !number.trim()) return null;
+
+  const shirtNumber = Number(number);
+  if (!Number.isSafeInteger(shirtNumber) || shirtNumber < 0) return null;
+
+  return { name: name.trim(), team: team.trim(), position: position.trim(), number: shirtNumber };
+}
+
+app.get("/players", (req, res) => {
+  res.render('players', { data: players });
+});
+
+app.get("/players/create", (req, res) => {
+  res.redirect('/public/players_new.html');
+});
+
+app.get("/players/:id", (req, res) => {
+  const index = findPlayerIndex(req.params.id);
+  if (index === -1) return res.status(404).send('選手が見つかりません。');
+  res.render('players_detail', { data: players[index] });
+});
+
+app.post("/players", (req, res) => {
+  const data = readPlayerForm(req.body);
+  if (!data) return res.status(400).send('入力内容を確認してください。');
+  players.push({ id: nextPlayerId, ...data });
+  nextPlayerId += 1;
+  res.redirect(303, '/players');
+});
+
+app.get("/players/edit/:id", (req, res) => {
+  const index = findPlayerIndex(req.params.id);
+  if (index === -1) return res.status(404).send('選手が見つかりません。');
+  res.render('players_edit', { data: players[index] });
+});
+
+app.post("/players/update/:id", (req, res) => {
+  const index = findPlayerIndex(req.params.id);
+  if (index === -1) return res.status(404).send('選手が見つかりません。');
+  const data = readPlayerForm(req.body);
+  if (!data) return res.status(400).send('入力内容を確認してください。');
+  players[index] = { id: players[index].id, ...data };
+  res.redirect(303, '/players');
+});
+
+app.post("/players/delete/:id", (req, res) => {
+  const index = findPlayerIndex(req.params.id);
+  if (index === -1) return res.status(404).send('選手が見つかりません。');
+  players.splice(index, 1);
+  res.redirect(303, '/players');
+});
+
+let tasks = [
+  { id: 1, title: "Webアプリの仕様書", subject: "Webプログラミング", dueDate: "12月11日", status: "進行中" },
+  { id: 2, title: "練習問題", subject: "情報数学", dueDate: "12月14日", status: "未着手" },
+];
+
+let nextTaskId = tasks.length + 1;
+
+function findTaskIndex(id) {
+  if (!/^\d+$/.test(id)) return -1;
+  return tasks.findIndex(row => row.id === Number(id));
+}
+
+function readTaskForm(body) {
+  const { title, subject, dueDate, status } = body;
+  if (![title, subject, dueDate, status].every(value => typeof value === "string")) return null;
+  if (!title.trim() || !subject.trim() || !dueDate.trim() || !status.trim()) return null;
+
+  return { title: title.trim(), subject: subject.trim(), dueDate: dueDate.trim(), status: status.trim() };
+}
+
+app.get("/tasks", (req, res) => {
+  res.render('tasks', { data: tasks });
+});
+
+app.get("/tasks/create", (req, res) => {
+  res.redirect('/public/tasks_new.html');
+});
+
+app.get("/tasks/:id", (req, res) => {
+  const index = findTaskIndex(req.params.id);
+  if (index === -1) return res.status(404).send('課題が見つかりません。');
+  res.render('tasks_detail', { data: tasks[index] });
+});
+
+app.post("/tasks", (req, res) => {
+  const data = readTaskForm(req.body);
+  if (!data) return res.status(400).send('入力内容を確認してください。');
+  tasks.push({ id: nextTaskId, ...data });
+  nextTaskId += 1;
+  res.redirect(303, '/tasks');
+});
+
+app.get("/tasks/edit/:id", (req, res) => {
+  const index = findTaskIndex(req.params.id);
+  if (index === -1) return res.status(404).send('課題が見つかりません。');
+  res.render('tasks_edit', { data: tasks[index] });
+});
+
+app.post("/tasks/update/:id", (req, res) => {
+  const index = findTaskIndex(req.params.id);
+  if (index === -1) return res.status(404).send('課題が見つかりません。');
+  const data = readTaskForm(req.body);
+  if (!data) return res.status(400).send('入力内容を確認してください。');
+  tasks[index] = { id: tasks[index].id, ...data };
+  res.redirect(303, '/tasks');
+});
+
+app.post("/tasks/delete/:id", (req, res) => {
+  const index = findTaskIndex(req.params.id);
+  if (index === -1) return res.status(404).send('課題が見つかりません。');
+  tasks.splice(index, 1);
+  res.redirect(303, '/tasks');
+});
+
+let songs = [
+  { id: 1, title: "朝の散歩", artist: "青空バンド", album: "街の音", genre: "ポップ" },
+  { id: 2, title: "帰り道", artist: "灯り", album: "", genre: "フォーク" },
+];
+
+let nextSongId = songs.length + 1;
+
+function findSongIndex(id) {
+  if (!/^\d+$/.test(id)) return -1;
+  return songs.findIndex(row => row.id === Number(id));
+}
+
+function readSongForm(body) {
+  const { title, artist, album = "", genre = "" } = body;
+  if (![title, artist, album, genre].every(value => typeof value === "string")) return null;
+  if (!title.trim() || !artist.trim()) return null;
+
+  return { title: title.trim(), artist: artist.trim(), album: album.trim(), genre: genre.trim() };
+}
+
+app.get("/songs", (req, res) => {
+  res.render('songs', { data: songs });
+});
+
+app.get("/songs/create", (req, res) => {
+  res.redirect('/public/songs_new.html');
+});
+
+app.get("/songs/:id", (req, res) => {
+  const index = findSongIndex(req.params.id);
+  if (index === -1) return res.status(404).send('曲が見つかりません。');
+  res.render('songs_detail', { data: songs[index] });
+});
+
+app.post("/songs", (req, res) => {
+  const data = readSongForm(req.body);
+  if (!data) return res.status(400).send('入力内容を確認してください。');
+  songs.push({ id: nextSongId, ...data });
+  nextSongId += 1;
+  res.redirect(303, '/songs');
+});
+
+app.get("/songs/edit/:id", (req, res) => {
+  const index = findSongIndex(req.params.id);
+  if (index === -1) return res.status(404).send('曲が見つかりません。');
+  res.render('songs_edit', { data: songs[index] });
+});
+
+app.post("/songs/update/:id", (req, res) => {
+  const index = findSongIndex(req.params.id);
+  if (index === -1) return res.status(404).send('曲が見つかりません。');
+  const data = readSongForm(req.body);
+  if (!data) return res.status(400).send('入力内容を確認してください。');
+  songs[index] = { id: songs[index].id, ...data };
+  res.redirect(303, '/songs');
+});
+
+app.post("/songs/delete/:id", (req, res) => {
+  const index = findSongIndex(req.params.id);
+  if (index === -1) return res.status(404).send('曲が見つかりません。');
+  songs.splice(index, 1);
+  res.redirect(303, '/songs');
 });
 
 const port = Number(process.env.PORT || 8080);

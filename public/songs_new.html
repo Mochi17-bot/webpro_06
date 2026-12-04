@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>曲の新規登録</title>
+</head>
+<body>
+  <h2>曲の新規登録</h2>
+  <form action="/songs" method="post">
+    <p><label>曲名 <input name="title" required></label></p>
+    <p><label>アーティスト名 <input name="artist" required></label></p>
+    <p><label>アルバム名 <input name="album"></label></p>
+    <p><label>ジャンル <input name="genre"></label></p>
+    <button type="submit">登録</button>
+  </form>
+  <p><a href="/songs">一覧へ戻る</a></p>
+</body>
+</html>

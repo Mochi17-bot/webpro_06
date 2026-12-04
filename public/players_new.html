@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>選手の新規登録</title>
+</head>
+<body>
+  <h2>選手の新規登録</h2>
+  <form action="/players" method="post">
+    <p><label>選手名 <input name="name" required></label></p>
+    <p><label>所属チーム <input name="team" required></label></p>
+    <p><label>ポジション <input name="position" required></label></p>
+    <p><label>背番号 <input name="number" type="number" min="0" step="1" required></label></p>
+    <button type="submit">登録</button>
+  </form>
+  <p><a href="/players">一覧へ戻る</a></p>
+</body>
+</html>

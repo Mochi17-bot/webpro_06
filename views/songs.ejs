@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>好きな曲一覧</title>
+</head>
+<body>
+  <h2>好きな曲一覧</h2>
+  <table>
+    <tr><th>ID</th><th>曲名</th><th>アーティスト名</th><th>アルバム名</th><th>ジャンル</th></tr>
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><a href="/songs/<%= row.id %>"><%= row.title %></a></td>
+        <td><%= row.artist %></td>
+        <td><%= row.album %></td>
+        <td><%= row.genre %></td>
+      </tr>
+    <% } %>
+  </table>
+  <p><a href="/songs/create">新規登録</a></p>
+</body>
+</html>

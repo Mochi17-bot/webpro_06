@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>課題一覧</title>
+</head>
+<body>
+  <h2>課題一覧</h2>
+  <table>
+    <tr><th>ID</th><th>課題名</th><th>授業名</th><th>提出期限</th><th>進捗</th></tr>
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><a href="/tasks/<%= row.id %>"><%= row.title %></a></td>
+        <td><%= row.subject %></td>
+        <td><%= row.dueDate %></td>
+        <td><%= row.status %></td>
+      </tr>
+    <% } %>
+  </table>
+  <p><a href="/tasks/create">新規登録</a></p>
+</body>
+</html>

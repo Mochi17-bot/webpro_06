@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の詳細</title>
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>曲名</td><td><%= data.title %></td></tr>
+    <tr><td>アーティスト名</td><td><%= data.artist %></td></tr>
+    <tr><td>アルバム名</td><td><%= data.album %></td></tr>
+    <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
+  </table>
+  <p><a href="/songs/edit/<%= data.id %>">編集</a></p>
+  <form action="/songs/delete/<%= data.id %>" method="post">
+    <button type="submit">削除</button>
+  </form>
+  <p><a href="/songs">一覧へ戻る</a></p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/songs/update/<%= data.id %>" method="post">
+    <p><label>曲名 <input name="title" value="<%= data.title %>" required></label></p>
+    <p><label>アーティスト名 <input name="artist" value="<%= data.artist %>" required></label></p>
+    <p><label>アルバム名 <input name="album" value="<%= data.album %>"></label></p>
+    <p><label>ジャンル <input name="genre" value="<%= data.genre %>"></label></p>
+    <button type="submit">更新</button>
+  </form>
+  <p><a href="/songs/<%= data.id %>">詳細に戻る</a></p>
+</body>
+</html>
