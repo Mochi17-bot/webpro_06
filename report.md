@@ -46,6 +46,34 @@ node app5.js
 
 入力エラーはHTTP 400でフォームと理由を表示する。存在しないIDはHTTP 404を返す。登録・更新・削除の後にはHTTP 303で画面に戻る。ブラウザが次の画面をGETで開くため、成功画面を再読み込みしてもフォームが再送信されない。削除時はブラウザ標準のJavaScript関数 `confirm()` で確認を表示し、押し間違いによる削除を防ぐ。ExpressとEJSは授業例と同じもので、追加のライブラリは使っていない。
 
+### 3つのアプリ共通のページ遷移図
+
+図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`:id` は対象データのID。
+
+```mermaid
+flowchart LR
+    L["GET /{resource}<br/>一覧画面"]
+    D["GET /{resource}/:id<br/>詳細画面"]
+    E["GET /{resource}/edit/:id<br/>編集画面"]
+    U["POST /{resource}/update/:id<br/>更新処理"]
+    C["GET /{resource}/create<br/>新規登録画面"]
+    S["POST /{resource}<br/>新規登録処理"]
+    X["POST /{resource}/delete/:id<br/>削除処理"]
+
+    L -->|データを選ぶ| D
+    D -->|編集| E
+    E -->|更新| U
+    U --> D
+    E -->|戻る| D
+    D -->|一覧へ戻る| L
+    L -->|新規登録| C
+    C -->|登録| S
+    C -->|戻る| L
+    S --> L
+    D -->|削除を確定| X
+    X --> L
+```
+
 ### 3.1 サッカー選手管理
 
 入口は `/players`。選手名、所属チーム、ポジション、背番号を一覧と詳細に表示する。
@@ -57,27 +85,6 @@ node app5.js
 | `team` | 文字列 | 所属チーム。必須 |
 | `position` | 文字列 | ポジション。必須 |
 | `number` | 数値 | 背番号。0以上の整数。必須 |
-
-```mermaid
-flowchart LR
-    L["GET /players<br/>選手一覧"]
-    D["GET /players/:id<br/>選手の詳細表示"]
-    E["GET /players/edit/:id<br/>編集画面"]
-    U["POST /players/update/:id<br/>更新処理"]
-    C["GET /players/create<br/>新規登録画面"]
-    S["POST /players<br/>新規登録処理"]
-    X["POST /players/delete/:id<br/>削除処理"]
-
-    L --> D --> E --> U
-    U --> D
-    E -->|戻る| D
-    D -->|一覧へ戻る| L
-    L --> C --> S
-    C -->|戻る| L
-    S --> L
-    D -->|削除を確定| X
-    X --> L
-```
 
 ### 3.2 課題管理
 
@@ -91,27 +98,6 @@ flowchart LR
 | `dueDate` | 文字列 | 提出期限。実在する日付を `YYYY-MM-DD` で保存。必須 |
 | `status` | 文字列 | 未着手・進行中・完了のいずれか。必須 |
 
-```mermaid
-flowchart LR
-    L["GET /tasks<br/>課題一覧"]
-    D["GET /tasks/:id<br/>課題の詳細表示"]
-    E["GET /tasks/edit/:id<br/>編集画面"]
-    U["POST /tasks/update/:id<br/>更新処理"]
-    C["GET /tasks/create<br/>新規登録画面"]
-    S["POST /tasks<br/>新規登録処理"]
-    X["POST /tasks/delete/:id<br/>削除処理"]
-
-    L --> D --> E --> U
-    U --> D
-    E -->|戻る| D
-    D -->|一覧へ戻る| L
-    L --> C --> S
-    C -->|戻る| L
-    S --> L
-    D -->|削除を確定| X
-    X --> L
-```
-
 ### 3.3 好きな曲管理
 
 入口は `/songs`。曲名、アーティスト名、アルバム名、ジャンルを一覧に表示する。詳細には曲ごとの感想を加えて表示する。感想は登録・編集時に複数行で入力できる。
@@ -124,24 +110,3 @@ flowchart LR
 | `album` | 文字列 | アルバム名。任意 |
 | `genre` | 文字列 | ジャンル。任意 |
 | `impression` | 文字列 | 曲ごとの感想を1つ記録。任意 |
-
-```mermaid
-flowchart LR
-    L["GET /songs<br/>曲一覧"]
-    D["GET /songs/:id<br/>曲の詳細と感想"]
-    E["GET /songs/edit/:id<br/>編集画面"]
-    U["POST /songs/update/:id<br/>更新処理"]
-    C["GET /songs/create<br/>新規登録画面"]
-    S["POST /songs<br/>新規登録処理"]
-    X["POST /songs/delete/:id<br/>削除処理"]
-
-    L --> D --> E --> U
-    U --> D
-    E -->|戻る| D
-    D -->|一覧へ戻る| L
-    L --> C --> S
-    C -->|戻る| L
-    S --> L
-    D -->|削除を確定| X
-    X --> L
-```

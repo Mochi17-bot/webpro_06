@@ -20,33 +20,37 @@
 
 `{resource}` は `players`、`tasks`、`songs` のいずれか。登録・削除の後は一覧に、更新の後は詳細に戻る。
 
-## 1. サッカー選手管理
+### 3つのアプリ共通のページ遷移図
 
-選手を登録し、所属チームやポジションを一覧・詳細で確認する。
-
-
-### 画面の流れ
+図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`:id` は対象データのID。
 
 ```mermaid
 flowchart LR
-    L["GET /players<br/>選手一覧"]
-    D["GET /players/:id<br/>選手の詳細表示"]
-    E["GET /players/edit/:id<br/>編集画面"]
-    U["POST /players/update/:id<br/>更新処理"]
-    C["GET /players/create<br/>新規登録画面"]
-    S["POST /players<br/>新規登録処理"]
-    X["POST /players/delete/:id<br/>削除処理"]
+    L["GET /{resource}<br/>一覧画面"]
+    D["GET /{resource}/:id<br/>詳細画面"]
+    E["GET /{resource}/edit/:id<br/>編集画面"]
+    U["POST /{resource}/update/:id<br/>更新処理"]
+    C["GET /{resource}/create<br/>新規登録画面"]
+    S["POST /{resource}<br/>新規登録処理"]
+    X["POST /{resource}/delete/:id<br/>削除処理"]
 
-    L --> D --> E --> U
+    L -->|データを選ぶ| D
+    D -->|編集| E
+    E -->|更新| U
     U --> D
     E -->|戻る| D
     D -->|一覧へ戻る| L
-    L --> C --> S
+    L -->|新規登録| C
+    C -->|登録| S
     C -->|戻る| L
     S --> L
     D -->|削除を確定| X
     X --> L
 ```
+
+## 1. サッカー選手管理
+
+選手を登録し、所属チームやポジションを一覧・詳細で確認する。
 
 ### データ項目
 
@@ -62,30 +66,6 @@ flowchart LR
 
 授業の課題を登録し、期限と進捗を一覧・詳細で確認する。
 
-
-### 画面の流れ
-
-```mermaid
-flowchart LR
-    L["GET /tasks<br/>課題一覧"]
-    D["GET /tasks/:id<br/>課題の詳細表示"]
-    E["GET /tasks/edit/:id<br/>編集画面"]
-    U["POST /tasks/update/:id<br/>更新処理"]
-    C["GET /tasks/create<br/>新規登録画面"]
-    S["POST /tasks<br/>新規登録処理"]
-    X["POST /tasks/delete/:id<br/>削除処理"]
-
-    L --> D --> E --> U
-    U --> D
-    E -->|戻る| D
-    D -->|一覧へ戻る| L
-    L --> C --> S
-    C -->|戻る| L
-    S --> L
-    D -->|削除を確定| X
-    X --> L
-```
-
 ### データ項目
 
 | 項目 | 型 | 内容 |
@@ -99,30 +79,6 @@ flowchart LR
 ## 3. 好きな曲管理
 
 好きな曲を登録し、アーティストやアルバムを一覧・詳細で確認する。曲ごとに感想を1つ書けるようにし、追加・変更画面で入力、詳細画面で表示する。
-
-
-### 画面の流れ
-
-```mermaid
-flowchart LR
-    L["GET /songs<br/>曲一覧"]
-    D["GET /songs/:id<br/>曲の詳細と感想"]
-    E["GET /songs/edit/:id<br/>編集画面"]
-    U["POST /songs/update/:id<br/>更新処理"]
-    C["GET /songs/create<br/>新規登録画面"]
-    S["POST /songs<br/>新規登録処理"]
-    X["POST /songs/delete/:id<br/>削除処理"]
-
-    L --> D --> E --> U
-    U --> D
-    E -->|戻る| D
-    D -->|一覧へ戻る| L
-    L --> C --> S
-    C -->|戻る| L
-    S --> L
-    D -->|削除を確定| X
-    X --> L
-```
 
 ### データ項目
 
