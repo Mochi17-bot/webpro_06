@@ -18,7 +18,7 @@
 | 更新 | POST | `/{resource}/update/{id}` |
 | 削除 | POST | `/{resource}/delete/{id}` |
 
-`{resource}` は `players`、`tasks`、`songs` のいずれか。登録・削除の後は一覧に、更新の後は詳細に戻る。
+`{resource}` は `players`、`tasks`、`songs` のいずれか。京葉線のサンプルと同様に、登録・更新・削除の後は一覧へ戻る。
 
 ### 3つのアプリ共通のページ遷移図
 
@@ -37,14 +37,14 @@ flowchart LR
     L -->|データを選ぶ| D
     D -->|編集| E
     E -->|更新| U
-    U --> D
+    U --> L
     E -->|戻る| D
     D -->|一覧へ戻る| L
     L -->|新規登録| C
     C -->|登録| S
     C -->|戻る| L
     S --> L
-    D -->|削除を確定| X
+    D -->|削除| X
     X --> L
 ```
 

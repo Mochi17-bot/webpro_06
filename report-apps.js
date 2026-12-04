@@ -137,7 +137,7 @@ function registerReportApps(app) {
       const { values, errors } = readForm(fields, req.body);
       if (errors.length) return showForm(res, { record, values, errors });
       records[index] = { id: record.id, ...values };
-      res.redirect(303, base + "/" + record.id);
+      res.redirect(303, base);
     });
 
     app.post(base + "/delete/:id", (req, res) => {
