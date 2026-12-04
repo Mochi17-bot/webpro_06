@@ -21,12 +21,12 @@ const apps = [
     fields: [
       { name: "title", label: "課題名", required: true },
       { name: "subject", label: "授業名", required: true },
-      { name: "dueDate", label: "提出期限", type: "date", required: true },
+      { name: "dueDate", label: "提出期限", required: true },
       { name: "status", label: "進捗", options: ["未着手", "進行中", "完了"], required: true }
     ],
     records: [
-      { id: 1, title: "Webアプリの仕様書", subject: "Webプログラミング", dueDate: "2026-12-11", status: "進行中" },
-      { id: 2, title: "練習問題", subject: "情報数学", dueDate: "2026-12-14", status: "未着手" }
+      { id: 1, title: "Webアプリの仕様書", subject: "Webプログラミング", dueDate: "12月11日", status: "進行中" },
+      { id: 2, title: "練習問題", subject: "情報数学", dueDate: "12月14日", status: "未着手" }
     ]
   },
   {
@@ -66,13 +66,6 @@ function readForm(fields, body = {}) {
         errors.push(field.label + "は0以上の整数で入力してください。");
       } else {
         values[field.name] = number;
-      }
-    }
-    if (field.type === "date" && value) {
-      const date = new Date(value + "T00:00:00Z");
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")
-          || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
-        errors.push(field.label + "には実在する日付を入力してください。");
       }
     }
   }
