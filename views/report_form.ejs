@@ -27,8 +27,6 @@
                 <option<% if (value === option) { %> selected<% } %>><%= option %></option>
               <% } %>
             </select>
-          <% } else if (field.type === "textarea") { %>
-            <textarea id="<%= field.name %>" name="<%= field.name %>" rows="5" cols="35"><%= value %></textarea>
           <% } else { %>
             <input id="<%= field.name %>" name="<%= field.name %>" type="<%= field.type || "text" %>" value="<%= value %>"<% if (field.required) { %> required<% } %><% if (field.type === "number") { %> min="0" step="1"<% } %>>
           <% } %>

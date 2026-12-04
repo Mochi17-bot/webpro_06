@@ -36,12 +36,11 @@ const apps = [
       { name: "title", label: "曲名", required: true },
       { name: "artist", label: "アーティスト名", required: true },
       { name: "album", label: "アルバム名" },
-      { name: "genre", label: "ジャンル" },
-      { name: "impression", label: "感想", type: "textarea", list: false }
+      { name: "genre", label: "ジャンル" }
     ],
     records: [
-      { id: 1, title: "朝の散歩", artist: "青空バンド", album: "街の音", genre: "ポップ", impression: "朝に聴くと気分が上がる。" },
-      { id: 2, title: "帰り道", artist: "灯り", album: "", genre: "フォーク", impression: "" }
+      { id: 1, title: "朝の散歩", artist: "青空バンド", album: "街の音", genre: "ポップ" },
+      { id: 2, title: "帰り道", artist: "灯り", album: "", genre: "フォーク" }
     ]
   }
 ];
@@ -88,7 +87,6 @@ function registerReportApps(app) {
   for (const { resource, title, fields, records } of apps) {
     const base = "/" + resource;
     const nameField = fields[0].name;
-    const listFields = fields.filter(field => field.list !== false);
     let nextId = Math.max(0, ...records.map(record => record.id)) + 1;
 
     function findRecordIndex(id) {
@@ -105,7 +103,7 @@ function registerReportApps(app) {
     }
 
     app.get(base, (req, res) => {
-      res.render("report_list", { title, base, fields: listFields, records });
+      res.render("report_list", { title, base, fields, records });
     });
 
     app.get(base + "/create", (req, res) => {
