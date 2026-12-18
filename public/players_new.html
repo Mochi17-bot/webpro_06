@@ -6,12 +6,12 @@
 </head>
 <body>
   <h2>選手の新規登録</h2>
-  <form action="/players" method="post">
-    <p><label>選手名 <input name="name" required></label></p>
-    <p><label>所属チーム <input name="team" required></label></p>
-    <p><label>ポジション <input name="position" required></label></p>
-    <p><label>背番号 <input name="number" type="number" min="0" step="1" required></label></p>
-    <button type="submit">登録</button>
+  <form action="/players" method="POST">
+    <p><label for="name">選手名</label> <input type="text" name="name" id="name" required></p>
+    <p><label for="team">所属チーム</label> <input type="text" name="team" id="team" required></p>
+    <p><label for="position">ポジション</label> <input type="text" name="position" id="position" required></p>
+    <p><label for="number">背番号</label> <input type="text" name="number" id="number" required></p>
+    <input type="submit" value="登録">
   </form>
   <p><a href="/players">一覧へ戻る</a></p>
 </body>

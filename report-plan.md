@@ -6,34 +6,36 @@
 
 ### 共通のURLと操作
 
-サッカー選手管理は `/players`、課題管理は `/tasks`、好きな曲管理は `/songs` を使う。3つのアプリでURLの形をそろえ、登録・変更・削除はフォームから送信する。
+サッカー選手管理は `/players`、課題管理は `/tasks`、好きな曲管理は `/songs` を使う。3つのアプリでURLの形をそろえ、登録と更新はPOST、削除はGETで送信する。
 
 | 操作 | メソッド | URL |
 |---|---|---|
 | 一覧を表示 | GET | `/{resource}` |
-| 詳細を表示 | GET | `/{resource}/{id}` |
+| 詳細を表示 | GET | `/{resource}/{number}` |
 | 追加画面を表示 | GET | `/{resource}/create` |
 | 登録 | POST | `/{resource}` |
-| 変更画面を表示 | GET | `/{resource}/edit/{id}` |
-| 更新 | POST | `/{resource}/update/{id}` |
-| 削除 | POST | `/{resource}/delete/{id}` |
+| 変更画面を表示 | GET | `/{resource}/edit/{number}` |
+| 更新 | POST | `/{resource}/update/{number}` |
+| 削除 | GET | `/{resource}/delete/{number}` |
 
 `{resource}` は `players`、`tasks`、`songs` のいずれか。京葉線のサンプルと同様に、登録・更新・削除の後は一覧へ戻る。
 
+URLの番号は配列の位置で、0から始まる。画面のIDは1から始まり、削除後に振り直す。
+
 ### 3つのアプリ共通のページ遷移図
 
-図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`:id` は対象データのID。
+図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`:number` は配列の位置（先頭は0）。
 
 ```mermaid
 flowchart LR
     L["GET /{resource}<br/>一覧画面"]
-    D["GET /{resource}/:id<br/>詳細画面"]
-    E["GET /{resource}/edit/:id<br/>編集画面"]
-    U["POST /{resource}/update/:id<br/>更新処理"]
+    D["GET /{resource}/:number<br/>詳細画面"]
+    E["GET /{resource}/edit/:number<br/>編集画面"]
+    U["POST /{resource}/update/:number<br/>更新処理"]
     C["GET /{resource}/create<br/>新規登録へ移動"]
     F["GET /public/{resource}_new.html<br/>新規登録画面"]
     S["POST /{resource}<br/>新規登録処理"]
-    X["POST /{resource}/delete/:id<br/>削除処理"]
+    X["GET /{resource}/delete/:number<br/>削除処理"]
 
     L -->|データを選ぶ| D
     D -->|編集| E
@@ -58,11 +60,11 @@ flowchart LR
 
 | 項目 | 型 | 内容 |
 |---|---|---|
-| id | 数値 | 選手を区別する番号 |
+| id | 数値 | 一覧の表示順 |
 | name | 文字列 | 選手名 |
 | team | 文字列 | 所属チーム |
 | position | 文字列 | ポジション |
-| number | 数値 | 背番号 |
+| number | 文字列 | 背番号 |
 
 ## 2. 課題管理
 
@@ -72,7 +74,7 @@ flowchart LR
 
 | 項目 | 型 | 内容 |
 |---|---|---|
-| id | 数値 | 課題を区別する番号 |
+| id | 数値 | 一覧の表示順 |
 | title | 文字列 | 課題名 |
 | subject | 文字列 | 授業名 |
 | dueDate | 文字列 | 提出期限（例：12月10日） |
@@ -86,7 +88,7 @@ flowchart LR
 
 | 項目 | 型 | 内容 |
 |---|---|---|
-| id | 数値 | 曲を区別する番号 |
+| id | 数値 | 一覧の表示順 |
 | title | 文字列 | 曲名 |
 | artist | 文字列 | アーティスト名 |
 | album | 文字列 | アルバム名 |

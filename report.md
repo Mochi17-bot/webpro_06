@@ -11,7 +11,7 @@
 1. 「新規登録」を開き、課題名、授業名、提出期限、進捗を入力して「登録」を押す。課題が一覧に加わる。
 2. 一覧にある課題名をクリックすると詳細が表示される。
 3. 詳細から「編集」を選ぶ。例えば進捗を「完了」に変更して「更新」を押すと、更新内容が反映された一覧へ戻る。
-4. 詳細の「削除」を押すと、そのデータを削除して一覧へ戻る。
+4. 詳細の「削除」を押すと、確認画面を挟まずにそのデータを削除して一覧へ戻る。削除すると後ろのデータの番号が変わるため、一覧から選び直す。
 
 [サッカー選手管理](http://localhost:8080/players) と [好きな曲管理](http://localhost:8080/songs) も同じ手順で操作できる。どのアプリも新規登録・編集フォームには4つの入力項目がある。
 
@@ -34,36 +34,38 @@ node app5.js
 
 サッカー選手管理では、新規登録に `public/players_new.html`、一覧・詳細・編集に `views/players.ejs`、`views/players_detail.ejs`、`views/players_edit.ejs` を使う。課題管理と好きな曲管理も同じ名前の付け方で、`players` の部分がそれぞれ `tasks` と `songs` になる。
 
-`{resource}` は `players`、`tasks`、`songs` のいずれかで、`{id}` はレコードごとに自動採番する。次のURLの形と操作後の画面を3つでそろえる。
+`{resource}` は `players`、`tasks`、`songs` のいずれかで、`{number}` は0から始まる配列の位置を表す。次のURLの形と操作後の画面を3つでそろえる。
 
 | 操作 | メソッド | URL | 結果 |
 |---|---|---|---|
 | 一覧 | GET | `/{resource}` | 一覧を表示 |
-| 詳細 | GET | `/{resource}/{id}` | 指定したデータの詳細を表示 |
+| 詳細 | GET | `/{resource}/{number}` | 指定したデータの詳細を表示 |
 | 新規登録画面 | GET | `/{resource}/create` | `/public/{resource}_new.html` に移動 |
-| 登録 | POST | `/{resource}` | 配列に追加し、一覧へ戻る |
-| 編集画面 | GET | `/{resource}/edit/{id}` | 現在の値を入れたフォームを表示 |
-| 更新 | POST | `/{resource}/update/{id}` | 配列の該当データを更新し、一覧へ戻る |
-| 削除 | POST | `/{resource}/delete/{id}` | 配列から該当データを削除し、一覧へ戻る |
+| 登録 | POST | `/{resource}` | 配列に追加し、一覧を表示 |
+| 編集画面 | GET | `/{resource}/edit/{number}` | 現在の値を入れたフォームを表示 |
+| 更新 | POST | `/{resource}/update/{number}` | 配列の該当データを更新し、一覧へ戻る |
+| 削除 | GET | `/{resource}/delete/{number}` | 配列から該当データを削除し、一覧へ戻る |
 
-必須項目が空欄の場合はHTTP 400で入力内容の確認を求める。存在しないIDはHTTP 404を返す。登録・更新・削除の後は `res.redirect()` で一覧へ戻る。ExpressとEJSは授業例と同じもので、追加のライブラリは使っていない。
+第10回の京葉線の例（15〜22ページ）に合わせて、一覧の先頭から順にURLの番号を付ける。例えば課題一覧の先頭はIDが1で、詳細のURLは `/tasks/0` になる。登録では `req.body` の値を `push()` で配列に追加し、`res.render()` で一覧を表示する。更新では各項目に入力値を直接代入する。更新と削除の後は `res.redirect()` で一覧に戻る。
 
-データはIDから1を引いた位置に保存する。編集ではフォームの値を1項目ずつ代入する。削除した位置は空けておくので、残りのデータのIDとURLは変わらない。
+削除は第10回16ページと同じGETに変更した。18ページの図で実行元が未指定の削除ボタンは、対象の内容を確認できる詳細画面に置いた。削除の際は `splice(number, 1)` で1件取り除く。次の登録時に `配列の長さ + 1` で付けるIDが重複しないよう、19ページの一覧表示と同じ `for...of` を使い、残ったデータのIDを1から順に振り直す。
+
+必須項目はフォームの `required` で指定する。背番号や提出期限も文字列として扱い、形式はチェックしない。URLの番号は第7回41ページの `Number()` で数値に変換する。該当するデータがなければ、第3回8ページの `res.status(404).send()` でエラーを表示する。
 
 ### 3つのアプリ共通のページ遷移図
 
-図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`:id` は対象データのID。
+図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`:number` は配列の位置（先頭は0）。
 
 ```mermaid
 flowchart LR
     L["GET /{resource}<br/>一覧画面"]
-    D["GET /{resource}/:id<br/>詳細画面"]
-    E["GET /{resource}/edit/:id<br/>編集画面"]
-    U["POST /{resource}/update/:id<br/>更新処理"]
+    D["GET /{resource}/:number<br/>詳細画面"]
+    E["GET /{resource}/edit/:number<br/>編集画面"]
+    U["POST /{resource}/update/:number<br/>更新処理"]
     C["GET /{resource}/create<br/>新規登録へ移動"]
     F["GET /public/{resource}_new.html<br/>新規登録画面"]
     S["POST /{resource}<br/>新規登録処理"]
-    X["POST /{resource}/delete/:id<br/>削除処理"]
+    X["GET /{resource}/delete/:number<br/>削除処理"]
 
     L -->|データを選ぶ| D
     D -->|編集| E
@@ -86,11 +88,11 @@ flowchart LR
 
 | データ項目 | 型 | 入力条件 |
 |---|---|---|
-| `id` | 数値 | 自動採番 |
+| `id` | 数値 | 1から順に自動採番 |
 | `name` | 文字列 | 選手名。必須 |
 | `team` | 文字列 | 所属チーム。必須 |
 | `position` | 文字列 | ポジション。必須 |
-| `number` | 数値 | 背番号。0以上の整数。必須 |
+| `number` | 文字列 | 背番号。必須 |
 
 ### 3.2 課題管理
 
@@ -98,7 +100,7 @@ flowchart LR
 
 | データ項目 | 型 | 入力条件 |
 |---|---|---|
-| `id` | 数値 | 自動採番 |
+| `id` | 数値 | 1から順に自動採番 |
 | `title` | 文字列 | 課題名。必須 |
 | `subject` | 文字列 | 授業名。必須 |
 | `dueDate` | 文字列 | 提出期限（例：12月10日）。必須 |
@@ -110,7 +112,7 @@ flowchart LR
 
 | データ項目 | 型 | 入力条件 |
 |---|---|---|
-| `id` | 数値 | 自動採番 |
+| `id` | 数値 | 1から順に自動採番 |
 | `title` | 文字列 | 曲名。必須 |
 | `artist` | 文字列 | アーティスト名。必須 |
 | `album` | 文字列 | アルバム名。任意 |

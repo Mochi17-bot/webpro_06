@@ -6,12 +6,12 @@
 </head>
 <body>
   <h2>課題の新規登録</h2>
-  <form action="/tasks" method="post">
-    <p><label>課題名 <input name="title" required></label></p>
-    <p><label>授業名 <input name="subject" required></label></p>
-    <p><label>提出期限 <input name="dueDate" required></label></p>
-    <p><label>進捗 <input name="status" required></label></p>
-    <button type="submit">登録</button>
+  <form action="/tasks" method="POST">
+    <p><label for="title">課題名</label> <input type="text" name="title" id="title" required></p>
+    <p><label for="subject">授業名</label> <input type="text" name="subject" id="subject" required></p>
+    <p><label for="dueDate">提出期限</label> <input type="text" name="dueDate" id="dueDate" required></p>
+    <p><label for="status">進捗</label> <input type="text" name="status" id="status" required></p>
+    <input type="submit" value="登録">
   </form>
   <p><a href="/tasks">一覧へ戻る</a></p>
 </body>

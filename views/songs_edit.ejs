@@ -6,13 +6,13 @@
 </head>
 <body>
   <h2><%= data.title %>の編集</h2>
-  <form action="/songs/update/<%= data.id %>" method="post">
-    <p><label>曲名 <input name="title" value="<%= data.title %>" required></label></p>
-    <p><label>アーティスト名 <input name="artist" value="<%= data.artist %>" required></label></p>
-    <p><label>アルバム名 <input name="album" value="<%= data.album %>"></label></p>
-    <p><label>ジャンル <input name="genre" value="<%= data.genre %>"></label></p>
-    <button type="submit">更新</button>
+  <form action="/songs/update/<%= id %>" method="POST">
+    <p><label for="title">曲名</label> <input type="text" name="title" id="title" value="<%= data.title %>" required></p>
+    <p><label for="artist">アーティスト名</label> <input type="text" name="artist" id="artist" value="<%= data.artist %>" required></p>
+    <p><label for="album">アルバム名</label> <input type="text" name="album" id="album" value="<%= data.album %>"></p>
+    <p><label for="genre">ジャンル</label> <input type="text" name="genre" id="genre" value="<%= data.genre %>"></p>
+    <input type="submit" value="更新">
   </form>
-  <p><a href="/songs/<%= data.id %>">詳細に戻る</a></p>
+  <p><a href="/songs/<%= id %>">詳細に戻る</a></p>
 </body>
 </html>

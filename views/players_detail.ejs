@@ -14,9 +14,9 @@
     <tr><td>ポジション</td><td><%= data.position %></td></tr>
     <tr><td>背番号</td><td><%= data.number %></td></tr>
   </table>
-  <p><a href="/players/edit/<%= data.id %>">編集</a></p>
-  <form action="/players/delete/<%= data.id %>" method="post">
-    <button type="submit">削除</button>
+  <p><a href="/players/edit/<%= id %>">編集</a></p>
+  <form action="/players/delete/<%= id %>" method="GET">
+    <input type="submit" value="削除">
   </form>
   <p><a href="/players">一覧へ戻る</a></p>
 </body>

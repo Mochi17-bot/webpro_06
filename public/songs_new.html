@@ -6,12 +6,12 @@
 </head>
 <body>
   <h2>曲の新規登録</h2>
-  <form action="/songs" method="post">
-    <p><label>曲名 <input name="title" required></label></p>
-    <p><label>アーティスト名 <input name="artist" required></label></p>
-    <p><label>アルバム名 <input name="album"></label></p>
-    <p><label>ジャンル <input name="genre"></label></p>
-    <button type="submit">登録</button>
+  <form action="/songs" method="POST">
+    <p><label for="title">曲名</label> <input type="text" name="title" id="title" required></p>
+    <p><label for="artist">アーティスト名</label> <input type="text" name="artist" id="artist" required></p>
+    <p><label for="album">アルバム名</label> <input type="text" name="album" id="album"></p>
+    <p><label for="genre">ジャンル</label> <input type="text" name="genre" id="genre"></p>
+    <input type="submit" value="登録">
   </form>
   <p><a href="/songs">一覧へ戻る</a></p>
 </body>
