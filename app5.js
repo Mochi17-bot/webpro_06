@@ -249,13 +249,6 @@ let tasks = [
   { id: 2, title: "練習問題", subject: "情報数学", dueDate: "12月14日", status: "未着手" },
 ];
 
-let nextTaskId = tasks.length + 1;
-
-function findTaskIndex(id) {
-  if (!/^\d+$/.test(id)) return -1;
-  return tasks.findIndex(row => row.id === Number(id));
-}
-
 function readTaskForm(body) {
   const { title, subject, dueDate, status } = body;
   if (![title, subject, dueDate, status].every(value => typeof value === "string")) return null;
@@ -273,38 +266,44 @@ app.get("/tasks/create", (req, res) => {
 });
 
 app.get("/tasks/:id", (req, res) => {
-  const index = findTaskIndex(req.params.id);
-  if (index === -1) return res.status(404).send('課題が見つかりません。');
-  res.render('tasks_detail', { data: tasks[index] });
+  const index = Number(req.params.id) - 1;
+  const task = tasks[index];
+  if (!task || !/^\d+$/.test(req.params.id)) return res.status(404).send('課題が見つかりません。');
+  res.render('tasks_detail', { data: task });
 });
 
 app.post("/tasks", (req, res) => {
   const data = readTaskForm(req.body);
   if (!data) return res.status(400).send('入力内容を確認してください。');
-  tasks.push({ id: nextTaskId, ...data });
-  nextTaskId += 1;
+  tasks.push({ id: tasks.length + 1, ...data });
   res.redirect(303, '/tasks');
 });
 
 app.get("/tasks/edit/:id", (req, res) => {
-  const index = findTaskIndex(req.params.id);
-  if (index === -1) return res.status(404).send('課題が見つかりません。');
-  res.render('tasks_edit', { data: tasks[index] });
+  const index = Number(req.params.id) - 1;
+  const task = tasks[index];
+  if (!task || !/^\d+$/.test(req.params.id)) return res.status(404).send('課題が見つかりません。');
+  res.render('tasks_edit', { data: task });
 });
 
 app.post("/tasks/update/:id", (req, res) => {
-  const index = findTaskIndex(req.params.id);
-  if (index === -1) return res.status(404).send('課題が見つかりません。');
+  const index = Number(req.params.id) - 1;
+  const task = tasks[index];
+  if (!task || !/^\d+$/.test(req.params.id)) return res.status(404).send('課題が見つかりません。');
   const data = readTaskForm(req.body);
   if (!data) return res.status(400).send('入力内容を確認してください。');
-  tasks[index] = { id: tasks[index].id, ...data };
+  task.title = data.title;
+  task.subject = data.subject;
+  task.dueDate = data.dueDate;
+  task.status = data.status;
   res.redirect(303, '/tasks');
 });
 
 app.post("/tasks/delete/:id", (req, res) => {
-  const index = findTaskIndex(req.params.id);
-  if (index === -1) return res.status(404).send('課題が見つかりません。');
-  tasks.splice(index, 1);
+  const index = Number(req.params.id) - 1;
+  const task = tasks[index];
+  if (!task || !/^\d+$/.test(req.params.id)) return res.status(404).send('課題が見つかりません。');
+  tasks[index] = null;
   res.redirect(303, '/tasks');
 });
 

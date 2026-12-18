@@ -9,6 +9,7 @@
   <table>
     <tr><th>ID</th><th>課題名</th><th>授業名</th><th>提出期限</th><th>進捗</th></tr>
     <% for (let row of data) { %>
+      <% if (row === null) continue; %>
       <tr>
         <td><%= row.id %></td>
         <td><a href="/tasks/<%= row.id %>"><%= row.title %></a></td>
