@@ -14,8 +14,8 @@
     <tr><td>アルバム名</td><td><%= data.album %></td></tr>
     <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
   </table>
-  <p><a href="/songs/edit/<%= id %>">編集</a></p>
-  <form action="/songs/delete/<%= id %>" method="GET">
+  <p><a href="/songs/edit/<%= data.id %>">編集</a></p>
+  <form action="/songs/delete/<%= data.id %>" method="POST">
     <input type="submit" value="削除">
   </form>
   <p><a href="/songs">一覧へ戻る</a></p>

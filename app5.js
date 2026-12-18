@@ -36,15 +36,35 @@ app.get("/keiyo2/create", (req, res) => {
   res.redirect('/public/keiyo2_new.html');
 });
 
-app.get("/keiyo2/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = station2[number];
-  res.render('keiyo2_detail', { id: number, data: detail });
+app.get("/keiyo2/:id", (req, res) => {
+  let detail;
+  for (let row of station2) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    res.render('keiyo2_detail', { data: detail });
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
 });
 
-app.get("/keiyo2/delete/:number", (req, res) => {
-  station2.splice(req.params.number, 1);
-  res.redirect('/keiyo2');
+app.post("/keiyo2/delete/:id", (req, res) => {
+  let number = 0;
+  let target = -1;
+  for (let row of station2) {
+    if (req.params.id == "" + row.id) {
+      target = number;
+    }
+    number += 1;
+  }
+  if (target == -1) {
+    res.status(404).send('データが見つかりません。');
+  } else {
+    station2.splice(target, 1);
+    res.redirect('/keiyo2');
+  }
 });
 
 app.post("/keiyo2", (req, res) => {
@@ -56,22 +76,40 @@ app.post("/keiyo2", (req, res) => {
   const distance = req.body.distance;
   station2.push({ id: id, code: code, name: name, change: change, passengers: passengers, distance: distance });
   nextStation2Id += 1;
-  res.render('keiyo2', { data: station2 });
-});
-
-app.get("/keiyo2/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = station2[number];
-  res.render('keiyo2_edit', { id: number, data: detail });
-});
-
-app.post("/keiyo2/update/:number", (req, res) => {
-  station2[req.params.number].code = req.body.code;
-  station2[req.params.number].name = req.body.name;
-  station2[req.params.number].change = req.body.change;
-  station2[req.params.number].passengers = req.body.passengers;
-  station2[req.params.number].distance = req.body.distance;
   res.redirect('/keiyo2');
+});
+
+app.get("/keiyo2/edit/:id", (req, res) => {
+  let detail;
+  for (let row of station2) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    res.render('keiyo2_edit', { data: detail });
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
+});
+
+app.post("/keiyo2/update/:id", (req, res) => {
+  let detail;
+  for (let row of station2) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    detail.code = req.body.code;
+    detail.name = req.body.name;
+    detail.change = req.body.change;
+    detail.passengers = req.body.passengers;
+    detail.distance = req.body.distance;
+    res.redirect('/keiyo2');
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
 });
 
 app.get("/keiyo", (req, res) => {
@@ -88,7 +126,7 @@ app.get("/keiyo_add", (req, res) => {
   if (req.query.next == 'input') {
     res.redirect('/public/keiyo_add.html');
   } else {
-    res.render('db2', { data: station });
+    res.redirect('/keiyo');
   }
 });
 
@@ -165,15 +203,35 @@ app.get("/players/create", (req, res) => {
   res.redirect('/public/players_new.html');
 });
 
-app.get("/players/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = players[number];
-  res.render('players_detail', { id: number, data: detail });
+app.get("/players/:id", (req, res) => {
+  let detail;
+  for (let row of players) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    res.render('players_detail', { data: detail });
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
 });
 
-app.get("/players/delete/:number", (req, res) => {
-  players.splice(req.params.number, 1);
-  res.redirect('/players');
+app.post("/players/delete/:id", (req, res) => {
+  let number = 0;
+  let target = -1;
+  for (let row of players) {
+    if (req.params.id == "" + row.id) {
+      target = number;
+    }
+    number += 1;
+  }
+  if (target == -1) {
+    res.status(404).send('データが見つかりません。');
+  } else {
+    players.splice(target, 1);
+    res.redirect('/players');
+  }
 });
 
 app.post("/players", (req, res) => {
@@ -184,21 +242,39 @@ app.post("/players", (req, res) => {
   const number = req.body.number;
   players.push({ id: id, name: name, team: team, position: position, number: number });
   nextPlayerId += 1;
-  res.render('players', { data: players });
-});
-
-app.get("/players/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = players[number];
-  res.render('players_edit', { id: number, data: detail });
-});
-
-app.post("/players/update/:number", (req, res) => {
-  players[req.params.number].name = req.body.name;
-  players[req.params.number].team = req.body.team;
-  players[req.params.number].position = req.body.position;
-  players[req.params.number].number = req.body.number;
   res.redirect('/players');
+});
+
+app.get("/players/edit/:id", (req, res) => {
+  let detail;
+  for (let row of players) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    res.render('players_edit', { data: detail });
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
+});
+
+app.post("/players/update/:id", (req, res) => {
+  let detail;
+  for (let row of players) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    detail.name = req.body.name;
+    detail.team = req.body.team;
+    detail.position = req.body.position;
+    detail.number = req.body.number;
+    res.redirect('/players');
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
 });
 
 let tasks = [
@@ -215,15 +291,35 @@ app.get("/tasks/create", (req, res) => {
   res.redirect('/public/tasks_new.html');
 });
 
-app.get("/tasks/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = tasks[number];
-  res.render('tasks_detail', { id: number, data: detail });
+app.get("/tasks/:id", (req, res) => {
+  let detail;
+  for (let row of tasks) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    res.render('tasks_detail', { data: detail });
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
 });
 
-app.get("/tasks/delete/:number", (req, res) => {
-  tasks.splice(req.params.number, 1);
-  res.redirect('/tasks');
+app.post("/tasks/delete/:id", (req, res) => {
+  let number = 0;
+  let target = -1;
+  for (let row of tasks) {
+    if (req.params.id == "" + row.id) {
+      target = number;
+    }
+    number += 1;
+  }
+  if (target == -1) {
+    res.status(404).send('データが見つかりません。');
+  } else {
+    tasks.splice(target, 1);
+    res.redirect('/tasks');
+  }
 });
 
 app.post("/tasks", (req, res) => {
@@ -234,21 +330,39 @@ app.post("/tasks", (req, res) => {
   const status = req.body.status;
   tasks.push({ id: id, title: title, subject: subject, dueDate: dueDate, status: status });
   nextTaskId += 1;
-  res.render('tasks', { data: tasks });
-});
-
-app.get("/tasks/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = tasks[number];
-  res.render('tasks_edit', { id: number, data: detail });
-});
-
-app.post("/tasks/update/:number", (req, res) => {
-  tasks[req.params.number].title = req.body.title;
-  tasks[req.params.number].subject = req.body.subject;
-  tasks[req.params.number].dueDate = req.body.dueDate;
-  tasks[req.params.number].status = req.body.status;
   res.redirect('/tasks');
+});
+
+app.get("/tasks/edit/:id", (req, res) => {
+  let detail;
+  for (let row of tasks) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    res.render('tasks_edit', { data: detail });
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
+});
+
+app.post("/tasks/update/:id", (req, res) => {
+  let detail;
+  for (let row of tasks) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    detail.title = req.body.title;
+    detail.subject = req.body.subject;
+    detail.dueDate = req.body.dueDate;
+    detail.status = req.body.status;
+    res.redirect('/tasks');
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
 });
 
 let songs = [
@@ -265,15 +379,35 @@ app.get("/songs/create", (req, res) => {
   res.redirect('/public/songs_new.html');
 });
 
-app.get("/songs/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = songs[number];
-  res.render('songs_detail', { id: number, data: detail });
+app.get("/songs/:id", (req, res) => {
+  let detail;
+  for (let row of songs) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    res.render('songs_detail', { data: detail });
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
 });
 
-app.get("/songs/delete/:number", (req, res) => {
-  songs.splice(req.params.number, 1);
-  res.redirect('/songs');
+app.post("/songs/delete/:id", (req, res) => {
+  let number = 0;
+  let target = -1;
+  for (let row of songs) {
+    if (req.params.id == "" + row.id) {
+      target = number;
+    }
+    number += 1;
+  }
+  if (target == -1) {
+    res.status(404).send('データが見つかりません。');
+  } else {
+    songs.splice(target, 1);
+    res.redirect('/songs');
+  }
 });
 
 app.post("/songs", (req, res) => {
@@ -284,21 +418,39 @@ app.post("/songs", (req, res) => {
   const genre = req.body.genre;
   songs.push({ id: id, title: title, artist: artist, album: album, genre: genre });
   nextSongId += 1;
-  res.render('songs', { data: songs });
-});
-
-app.get("/songs/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = songs[number];
-  res.render('songs_edit', { id: number, data: detail });
-});
-
-app.post("/songs/update/:number", (req, res) => {
-  songs[req.params.number].title = req.body.title;
-  songs[req.params.number].artist = req.body.artist;
-  songs[req.params.number].album = req.body.album;
-  songs[req.params.number].genre = req.body.genre;
   res.redirect('/songs');
+});
+
+app.get("/songs/edit/:id", (req, res) => {
+  let detail;
+  for (let row of songs) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    res.render('songs_edit', { data: detail });
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
+});
+
+app.post("/songs/update/:id", (req, res) => {
+  let detail;
+  for (let row of songs) {
+    if (req.params.id == "" + row.id) {
+      detail = row;
+    }
+  }
+  if (detail) {
+    detail.title = req.body.title;
+    detail.artist = req.body.artist;
+    detail.album = req.body.album;
+    detail.genre = req.body.genre;
+    res.redirect('/songs');
+  } else {
+    res.status(404).send('データが見つかりません。');
+  }
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

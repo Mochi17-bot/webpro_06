@@ -6,37 +6,37 @@
 
 ### 共通のURLと操作
 
-サッカー選手管理は `/players`、課題管理は `/tasks`、好きな曲管理は `/songs` を使う。3つのアプリでURLの形をそろえ、登録と更新はPOST、削除はGETで送信する。
+サッカー選手管理は `/players`、課題管理は `/tasks`、好きな曲管理は `/songs` を使う。3つのアプリでURLの形をそろえ、登録・更新・削除はPOSTで送信する。
 
 | 操作 | メソッド | URL |
 |---|---|---|
 | 一覧を表示 | GET | `/{resource}` |
-| 詳細を表示 | GET | `/{resource}/{number}` |
+| 詳細を表示 | GET | `/{resource}/{id}` |
 | 追加画面を表示 | GET | `/{resource}/create` |
 | 登録 | POST | `/{resource}` |
-| 変更画面を表示 | GET | `/{resource}/edit/{number}` |
-| 更新 | POST | `/{resource}/update/{number}` |
-| 削除 | GET | `/{resource}/delete/{number}` |
+| 変更画面を表示 | GET | `/{resource}/edit/{id}` |
+| 更新 | POST | `/{resource}/update/{id}` |
+| 削除 | POST | `/{resource}/delete/{id}` |
 
-`{resource}` は `players`、`tasks`、`songs` のいずれか。京葉線のサンプルと同様に、登録・更新・削除の後は一覧へ戻る。
+`{resource}` は `players`、`tasks`、`songs` のいずれか。登録・更新・削除の後は一覧へリダイレクトする。
 
-URLの番号は配列の位置で、0から始まる。アプリごとに次のIDを変数に保存し、登録するたびに1増やす。削除しても残りのIDは変わらず、起動中は削除したIDを再利用しない。
+URLには一覧のIDを使う。該当するIDがないときは404を返し、データを変更しない。アプリごとに次のIDを変数に保存し、登録するたびに1増やす。削除しても残りのIDは変わらず、起動中は削除したIDを再利用しない。
 
 ### 3つのアプリ共通のページ遷移図
 
-図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`{number}` は配列の位置（先頭は0）。
+図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`{id}` は一覧に表示するID。
 
 ```mermaid
 stateDiagram-v2
     [*] --> L
     L : 一覧画面 GET /{resource}
-    D : 詳細画面 GET /{resource}/{number}
-    E : 編集画面 GET /{resource}/edit/{number}
-    U : 更新処理 POST /{resource}/update/{number}
+    D : 詳細画面 GET /{resource}/{id}
+    E : 編集画面 GET /{resource}/edit/{id}
+    U : 更新処理 POST /{resource}/update/{id}
     C : 新規登録へ移動 GET /{resource}/create
     F : 新規登録画面 GET /public/{resource}_new.html
     S : 登録処理 POST /{resource}
-    X : 削除処理 GET /{resource}/delete/{number}
+    X : 削除処理 POST /{resource}/delete/{id}
 
     L --> D : 選手名・課題名・曲名をクリック
     D --> E : 編集
@@ -48,9 +48,14 @@ stateDiagram-v2
     C --> F : 登録画面へ移動
     F --> S : 登録
     F --> L : 一覧へ戻る
-    S --> L : 一覧を表示
+    S --> L : 一覧へリダイレクト
     D --> X : 削除
     X --> L : 一覧へ移動
+    N : データが見つかりません（404）
+    D --> N : IDなし
+    E --> N : IDなし
+    U --> N : IDなし
+    X --> N : IDなし
 ```
 
 ## 1. サッカー選手管理
