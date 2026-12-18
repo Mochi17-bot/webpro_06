@@ -48,42 +48,45 @@ node app5.js
 
 第10回15〜19ページの例に合わせ、一覧の先頭から0、1、2の順にURLの番号を付ける。例えば課題一覧の先頭の詳細は `/tasks/0` になる。詳細と編集では `req.params.number` をそのまま配列の添字に使う。
 
-登録では `req.body` から各項目を受け取り、`push()` で配列に追加して `res.render()` で一覧を表示する。表示用のIDは登録時の配列の長さに1を足した値とする。必須項目はフォームの `required` で指定する。背番号や提出期限も文字列として扱う。
+登録では `req.body` から各項目を受け取り、`push()` で配列に追加して `res.render()` で一覧を表示する。表示用のIDは登録時の配列の長さに1を足した値とする。第7回28ページと同様に、登録・編集の必須項目はフォームの `required` で指定する。背番号や提出期限も文字列として扱う。
 
 削除ボタンは対象を確認できる詳細画面に置く。第10回16ページの例に従い、GETで `splice(req.params.number, 1)` を実行する。削除した位置から後ろのデータは1つずつ前に詰まる。残ったデータのIDは変わらないので、次の登録でIDが重複する場合がある。
 
 更新先のURLには、削除後も一覧で選んだデータを更新できるように、17ページで編集画面に渡す `id`（現在の配列の位置）を使う。更新では `req.body` の値を配列の各項目に直接代入する。更新と削除の後は `res.redirect()` で一覧へ戻る。
 
+編集画面の「詳細に戻る」は、第9回11ページのようにURLに配列の位置を埋め込んだリンクで、変更を保存せずに元の詳細を表示する。新規登録画面の「一覧へ戻る」も登録せずに一覧へ移動する。
+
 サーバーではURLの番号を検査しない。番号を直接書き換えるとエラーや意図しない削除が起こり得るため、一覧から対象を選んで操作する。
 
 ### 3つのアプリ共通のページ遷移図
 
-図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`:number` は配列の位置（先頭は0）。
+第5回4ページと第8回28ページの書き方で、3つのアプリに共通する操作を示す。図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`{number}` は配列の位置（先頭は0）。
 
 ```mermaid
-flowchart LR
-    L["GET /{resource}<br/>一覧画面"]
-    D["GET /{resource}/:number<br/>詳細画面"]
-    E["GET /{resource}/edit/:number<br/>編集画面"]
-    U["POST /{resource}/update/:number<br/>更新処理"]
-    C["GET /{resource}/create<br/>新規登録へ移動"]
-    F["GET /public/{resource}_new.html<br/>新規登録画面"]
-    S["POST /{resource}<br/>新規登録処理"]
-    X["GET /{resource}/delete/:number<br/>削除処理"]
+stateDiagram-v2
+    [*] --> L
+    L : 一覧画面 GET /{resource}
+    D : 詳細画面 GET /{resource}/{number}
+    E : 編集画面 GET /{resource}/edit/{number}
+    U : 更新処理 POST /{resource}/update/{number}
+    C : 新規登録へ移動 GET /{resource}/create
+    F : 新規登録画面 GET /public/{resource}_new.html
+    S : 登録処理 POST /{resource}
+    X : 削除処理 GET /{resource}/delete/{number}
 
-    L -->|データを選ぶ| D
-    D -->|編集| E
-    E -->|更新| U
-    U --> L
-    E -->|戻る| D
-    D -->|一覧へ戻る| L
-    L -->|新規登録| C
-    C --> F
-    F -->|登録| S
-    F -->|戻る| L
-    S --> L
-    D -->|削除| X
-    X --> L
+    L --> D : 選手名・課題名・曲名をクリック
+    D --> E : 編集
+    E --> U : 更新
+    U --> L : 一覧へ移動
+    E --> D : 詳細に戻る
+    D --> L : 一覧へ戻る
+    L --> C : 新規登録
+    C --> F : 登録画面へ移動
+    F --> S : 登録
+    F --> L : 一覧へ戻る
+    S --> L : 一覧を表示
+    D --> X : 削除
+    X --> L : 一覧へ移動
 ```
 
 ### 3.1 サッカー選手管理

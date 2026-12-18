@@ -24,32 +24,33 @@ URLの番号は配列の位置で、0から始まる。表示用のIDは登録�
 
 ### 3つのアプリ共通のページ遷移図
 
-図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`:number` は配列の位置（先頭は0）。
+図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`{number}` は配列の位置（先頭は0）。
 
 ```mermaid
-flowchart LR
-    L["GET /{resource}<br/>一覧画面"]
-    D["GET /{resource}/:number<br/>詳細画面"]
-    E["GET /{resource}/edit/:number<br/>編集画面"]
-    U["POST /{resource}/update/:number<br/>更新処理"]
-    C["GET /{resource}/create<br/>新規登録へ移動"]
-    F["GET /public/{resource}_new.html<br/>新規登録画面"]
-    S["POST /{resource}<br/>新規登録処理"]
-    X["GET /{resource}/delete/:number<br/>削除処理"]
+stateDiagram-v2
+    [*] --> L
+    L : 一覧画面 GET /{resource}
+    D : 詳細画面 GET /{resource}/{number}
+    E : 編集画面 GET /{resource}/edit/{number}
+    U : 更新処理 POST /{resource}/update/{number}
+    C : 新規登録へ移動 GET /{resource}/create
+    F : 新規登録画面 GET /public/{resource}_new.html
+    S : 登録処理 POST /{resource}
+    X : 削除処理 GET /{resource}/delete/{number}
 
-    L -->|データを選ぶ| D
-    D -->|編集| E
-    E -->|更新| U
-    U --> L
-    E -->|戻る| D
-    D -->|一覧へ戻る| L
-    L -->|新規登録| C
-    C --> F
-    F -->|登録| S
-    F -->|戻る| L
-    S --> L
-    D -->|削除| X
-    X --> L
+    L --> D : 選手名・課題名・曲名をクリック
+    D --> E : 編集
+    E --> U : 更新
+    U --> L : 一覧へ移動
+    E --> D : 詳細に戻る
+    D --> L : 一覧へ戻る
+    L --> C : 新規登録
+    C --> F : 登録画面へ移動
+    F --> S : 登録
+    F --> L : 一覧へ戻る
+    S --> L : 一覧を表示
+    D --> X : 削除
+    X --> L : 一覧へ移動
 ```
 
 ## 1. サッカー選手管理
