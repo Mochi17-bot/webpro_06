@@ -20,11 +20,11 @@
       <input type="text" name="name" id="name" required>
     </p>
     <p>
-      <label for="next">登録後の画面</label>
-      <select name="next" id="next">
-        <option value="list">データ一覧（登録内容を確認）</option>
-        <option value="input">データ入力（続けて登録）</option>
-      </select>
+      登録後の画面（選ばない場合は一覧）<br>
+      <input type="radio" name="next" id="list" value="list">
+      <label for="list">データ一覧</label><br>
+      <input type="radio" name="next" id="input" value="input">
+      <label for="input">データ入力</label>
     </p>
     <input type="submit" value="登録">
   </form>

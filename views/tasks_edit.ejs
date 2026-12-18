@@ -6,11 +6,14 @@
 </head>
 <body>
   <h2><%= data.title %>の編集</h2>
-  <form action="/tasks/update/<%= id %>" method="POST">
-    <p><label for="title">課題名</label> <input type="text" name="title" id="title" value="<%= data.title %>" required></p>
-    <p><label for="subject">授業名</label> <input type="text" name="subject" id="subject" value="<%= data.subject %>" required></p>
-    <p><label for="dueDate">提出期限</label> <input type="text" name="dueDate" id="dueDate" value="<%= data.dueDate %>" required></p>
-    <p><label for="status">進捗</label> <input type="text" name="status" id="status" value="<%= data.status %>" required></p>
+  <form action="/tasks/update/<%= data.id - 1 %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>課題名</td><td><input type="text" name="title" id="title" value="<%= data.title %>" required></td></tr>
+      <tr><td>授業名</td><td><input type="text" name="subject" id="subject" value="<%= data.subject %>" required></td></tr>
+      <tr><td>提出期限</td><td><input type="text" name="dueDate" id="dueDate" value="<%= data.dueDate %>" required></td></tr>
+      <tr><td>進捗</td><td><input type="text" name="status" id="status" value="<%= data.status %>" required></td></tr>
+    </table>
     <input type="submit" value="更新">
   </form>
   <p><a href="/tasks/<%= id %>">詳細に戻る</a></p>
