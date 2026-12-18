@@ -6,7 +6,7 @@
 </head>
 <body>
   <h2><%= data.title %>の編集</h2>
-  <form action="/songs/update/<%= data.id - 1 %>" method="POST">
+  <form action="/songs/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
       <tr><td>曲名</td><td><input type="text" name="title" id="title" value="<%= data.title %>" required></td></tr>

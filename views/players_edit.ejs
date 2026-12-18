@@ -6,7 +6,7 @@
 </head>
 <body>
   <h2><%= data.name %>の編集</h2>
-  <form action="/players/update/<%= data.id - 1 %>" method="POST">
+  <form action="/players/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
       <tr><td>選手名</td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
