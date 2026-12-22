@@ -14,7 +14,7 @@
 
 ## 画面と処理
 
-[report.js](../report.js) の配列 `players` でデータを管理する。`{id}` は一覧に表示する選手のID。例えばIDが2の詳細画面は `/players/2` で開く。
+[report.js](../report.js) の配列 `players` でデータを管理する。`{id}` は一覧に表示する選手のID。最初の登録後は `/players/1` で詳細を表示できる。
 
 | 操作 | メソッド | URL | 結果 |
 |---|---|---|---|
@@ -33,7 +33,7 @@
 
 ## 登録・更新・削除の仕組み
 
-起動時に `nextPlayerId` を `players.length + 1` で初期化する。登録時はこのIDと `req.body` の各項目を `push()` で追加し、`nextPlayerId` を1増やす。削除しても起動中はIDを再利用しない。必須入力はフォームの `required` で指定する。
+起動時は配列 `players` を空にし、`nextPlayerId` を1に設定する。登録時はこのIDと `req.body` の各項目を `push()` で追加し、`nextPlayerId` を1増やす。削除しても起動中はIDを再利用しない。必須入力はフォームの `required` で指定する。
 
 URLのIDを `Number()` で数値に変換し、配列 `players` から同じIDの行を探す。詳細と編集ではその行を表示し、更新では入力値を各項目に代入する。削除では一致した行の位置 `i` を使って `players.splice(i, 1)` で1件取り除く。対象がない場合は何も変更せず一覧へ戻る。
 

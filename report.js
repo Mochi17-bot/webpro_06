@@ -7,11 +7,8 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/report-public"));
 app.use(express.urlencoded({ extended: true }));
 
-let players = [
-  { id: 1, name: "山田 翔", team: "青葉FC", position: "FW", number: "9" },
-  { id: 2, name: "佐藤 晴", team: "青葉FC", position: "GK", number: "1" },
-];
-let nextPlayerId = players.length + 1;
+let players = [];
+let nextPlayerId = 1;
 
 app.get("/players", (req, res) => {
   res.render('players', { data: players });
@@ -77,11 +74,8 @@ app.post("/players/update/:id", (req, res) => {
   res.redirect('/players');
 });
 
-let tasks = [
-  { id: 1, title: "Webアプリの仕様書", subject: "Webプログラミング", dueDate: "12月11日", status: "進行中" },
-  { id: 2, title: "練習問題", subject: "情報数学", dueDate: "12月14日", status: "未着手" },
-];
-let nextTaskId = tasks.length + 1;
+let tasks = [];
+let nextTaskId = 1;
 
 app.get("/tasks", (req, res) => {
   res.render('tasks', { data: tasks });
@@ -147,11 +141,8 @@ app.post("/tasks/update/:id", (req, res) => {
   res.redirect('/tasks');
 });
 
-let songs = [
-  { id: 1, title: "朝の散歩", artist: "青空バンド", album: "街の音", genre: "ポップ" },
-  { id: 2, title: "帰り道", artist: "灯り", album: "", genre: "フォーク" },
-];
-let nextSongId = songs.length + 1;
+let songs = [];
+let nextSongId = 1;
 
 app.get("/songs", (req, res) => {
   res.render('songs', { data: songs });
@@ -217,4 +208,4 @@ app.post("/songs/update/:id", (req, res) => {
   res.redirect('/songs');
 });
 
-app.listen(8080, () => console.log("Example app listening on port 8080!"));
+app.listen(8080);
