@@ -7,19 +7,6 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/report-public"));
 app.use(express.urlencoded({ extended: true }));
 
-function findRows(data, text) {
-  const id = Number(text);
-  const matches = [];
-  let number = 0;
-  for (let row of data) {
-    if (row.id == id) {
-      matches.push(number);
-    }
-    number += 1;
-  }
-  return matches;
-}
-
 let players = [];
 let nextPlayerId = 1;
 
@@ -32,19 +19,22 @@ app.get("/players/create", (req, res) => {
 });
 
 app.get("/players/:id", (req, res) => {
-  const matches = findRows(players, req.params.id);
-  if (matches.length == 1) {
-    const detail = players[matches[0]];
-    res.render('players_detail', { data: detail });
-  } else {
-    res.redirect('/players');
+  const id = Number(req.params.id);
+  for (let row of players) {
+    if (row.id == id) {
+      return res.render('players_detail', { data: row });
+    }
   }
+  res.redirect('/players');
 });
 
 app.post("/players/delete/:id", (req, res) => {
-  const matches = findRows(players, req.params.id);
-  if (matches.length == 1) {
-    players.splice(matches[0], 1);
+  const id = Number(req.params.id);
+  for (let i = 0; i < players.length; i++) {
+    if (players[i].id == id) {
+      players.splice(i, 1);
+      return res.redirect('/players');
+    }
   }
   res.redirect('/players');
 });
@@ -61,23 +51,25 @@ app.post("/players", (req, res) => {
 });
 
 app.get("/players/edit/:id", (req, res) => {
-  const matches = findRows(players, req.params.id);
-  if (matches.length == 1) {
-    const detail = players[matches[0]];
-    res.render('players_edit', { data: detail });
-  } else {
-    res.redirect('/players');
+  const id = Number(req.params.id);
+  for (let row of players) {
+    if (row.id == id) {
+      return res.render('players_edit', { data: row });
+    }
   }
+  res.redirect('/players');
 });
 
 app.post("/players/update/:id", (req, res) => {
-  const matches = findRows(players, req.params.id);
-  if (matches.length == 1) {
-    const number = matches[0];
-    players[number].name = req.body.name;
-    players[number].team = req.body.team;
-    players[number].position = req.body.position;
-    players[number].number = req.body.number;
+  const id = Number(req.params.id);
+  for (let row of players) {
+    if (row.id == id) {
+      row.name = req.body.name;
+      row.team = req.body.team;
+      row.position = req.body.position;
+      row.number = req.body.number;
+      return res.redirect('/players');
+    }
   }
   res.redirect('/players');
 });
@@ -94,19 +86,22 @@ app.get("/tasks/create", (req, res) => {
 });
 
 app.get("/tasks/:id", (req, res) => {
-  const matches = findRows(tasks, req.params.id);
-  if (matches.length == 1) {
-    const detail = tasks[matches[0]];
-    res.render('tasks_detail', { data: detail });
-  } else {
-    res.redirect('/tasks');
+  const id = Number(req.params.id);
+  for (let row of tasks) {
+    if (row.id == id) {
+      return res.render('tasks_detail', { data: row });
+    }
   }
+  res.redirect('/tasks');
 });
 
 app.post("/tasks/delete/:id", (req, res) => {
-  const matches = findRows(tasks, req.params.id);
-  if (matches.length == 1) {
-    tasks.splice(matches[0], 1);
+  const id = Number(req.params.id);
+  for (let i = 0; i < tasks.length; i++) {
+    if (tasks[i].id == id) {
+      tasks.splice(i, 1);
+      return res.redirect('/tasks');
+    }
   }
   res.redirect('/tasks');
 });
@@ -123,23 +118,25 @@ app.post("/tasks", (req, res) => {
 });
 
 app.get("/tasks/edit/:id", (req, res) => {
-  const matches = findRows(tasks, req.params.id);
-  if (matches.length == 1) {
-    const detail = tasks[matches[0]];
-    res.render('tasks_edit', { data: detail });
-  } else {
-    res.redirect('/tasks');
+  const id = Number(req.params.id);
+  for (let row of tasks) {
+    if (row.id == id) {
+      return res.render('tasks_edit', { data: row });
+    }
   }
+  res.redirect('/tasks');
 });
 
 app.post("/tasks/update/:id", (req, res) => {
-  const matches = findRows(tasks, req.params.id);
-  if (matches.length == 1) {
-    const number = matches[0];
-    tasks[number].title = req.body.title;
-    tasks[number].subject = req.body.subject;
-    tasks[number].dueDate = req.body.dueDate;
-    tasks[number].status = req.body.status;
+  const id = Number(req.params.id);
+  for (let row of tasks) {
+    if (row.id == id) {
+      row.title = req.body.title;
+      row.subject = req.body.subject;
+      row.dueDate = req.body.dueDate;
+      row.status = req.body.status;
+      return res.redirect('/tasks');
+    }
   }
   res.redirect('/tasks');
 });
@@ -156,19 +153,22 @@ app.get("/songs/create", (req, res) => {
 });
 
 app.get("/songs/:id", (req, res) => {
-  const matches = findRows(songs, req.params.id);
-  if (matches.length == 1) {
-    const detail = songs[matches[0]];
-    res.render('songs_detail', { data: detail });
-  } else {
-    res.redirect('/songs');
+  const id = Number(req.params.id);
+  for (let row of songs) {
+    if (row.id == id) {
+      return res.render('songs_detail', { data: row });
+    }
   }
+  res.redirect('/songs');
 });
 
 app.post("/songs/delete/:id", (req, res) => {
-  const matches = findRows(songs, req.params.id);
-  if (matches.length == 1) {
-    songs.splice(matches[0], 1);
+  const id = Number(req.params.id);
+  for (let i = 0; i < songs.length; i++) {
+    if (songs[i].id == id) {
+      songs.splice(i, 1);
+      return res.redirect('/songs');
+    }
   }
   res.redirect('/songs');
 });
@@ -185,23 +185,25 @@ app.post("/songs", (req, res) => {
 });
 
 app.get("/songs/edit/:id", (req, res) => {
-  const matches = findRows(songs, req.params.id);
-  if (matches.length == 1) {
-    const detail = songs[matches[0]];
-    res.render('songs_edit', { data: detail });
-  } else {
-    res.redirect('/songs');
+  const id = Number(req.params.id);
+  for (let row of songs) {
+    if (row.id == id) {
+      return res.render('songs_edit', { data: row });
+    }
   }
+  res.redirect('/songs');
 });
 
 app.post("/songs/update/:id", (req, res) => {
-  const matches = findRows(songs, req.params.id);
-  if (matches.length == 1) {
-    const number = matches[0];
-    songs[number].title = req.body.title;
-    songs[number].artist = req.body.artist;
-    songs[number].album = req.body.album;
-    songs[number].genre = req.body.genre;
+  const id = Number(req.params.id);
+  for (let row of songs) {
+    if (row.id == id) {
+      row.title = req.body.title;
+      row.artist = req.body.artist;
+      row.album = req.body.album;
+      row.genre = req.body.genre;
+      return res.redirect('/songs');
+    }
   }
   res.redirect('/songs');
 });
