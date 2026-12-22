@@ -7,6 +7,30 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
+function findRows(data, text) {
+  const matches = [];
+  const digits = text.split("");
+  if (digits[0] == "0") return matches;
+  const numbers = "0123456789".split("");
+  let count = 0;
+  for (let digit of digits) {
+    for (let value of numbers) {
+      if (digit == value) count += 1;
+    }
+  }
+  if (count < digits.length) return matches;
+
+  const id = Number(text);
+  let number = 0;
+  for (let row of data) {
+    if (row.id == id) {
+      matches.push(number);
+    }
+    number += 1;
+  }
+  return matches;
+}
+
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
   { id:2, code:"JE07", name:"舞浜駅"},
@@ -37,13 +61,9 @@ app.get("/keiyo2/create", (req, res) => {
 });
 
 app.get("/keiyo2/:id", (req, res) => {
-  let detail;
-  for (let row of station2) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(station2, req.params.id);
+  if (matches.length == 1) {
+    const detail = station2[matches[0]];
     res.render('keiyo2_detail', { data: detail });
   } else {
     res.status(404).send('データが見つかりません。');
@@ -51,19 +71,12 @@ app.get("/keiyo2/:id", (req, res) => {
 });
 
 app.post("/keiyo2/delete/:id", (req, res) => {
-  let number = 0;
-  let target = -1;
-  for (let row of station2) {
-    if (req.params.id == "" + row.id) {
-      target = number;
-    }
-    number += 1;
-  }
-  if (target == -1) {
-    res.status(404).send('データが見つかりません。');
-  } else {
-    station2.splice(target, 1);
+  const matches = findRows(station2, req.params.id);
+  if (matches.length == 1) {
+    station2.splice(matches[0], 1);
     res.redirect('/keiyo2');
+  } else {
+    res.status(404).send('データが見つかりません。');
   }
 });
 
@@ -80,13 +93,9 @@ app.post("/keiyo2", (req, res) => {
 });
 
 app.get("/keiyo2/edit/:id", (req, res) => {
-  let detail;
-  for (let row of station2) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(station2, req.params.id);
+  if (matches.length == 1) {
+    const detail = station2[matches[0]];
     res.render('keiyo2_edit', { data: detail });
   } else {
     res.status(404).send('データが見つかりません。');
@@ -94,13 +103,9 @@ app.get("/keiyo2/edit/:id", (req, res) => {
 });
 
 app.post("/keiyo2/update/:id", (req, res) => {
-  let detail;
-  for (let row of station2) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(station2, req.params.id);
+  if (matches.length == 1) {
+    const detail = station2[matches[0]];
     detail.code = req.body.code;
     detail.name = req.body.name;
     detail.change = req.body.change;
@@ -204,13 +209,9 @@ app.get("/players/create", (req, res) => {
 });
 
 app.get("/players/:id", (req, res) => {
-  let detail;
-  for (let row of players) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(players, req.params.id);
+  if (matches.length == 1) {
+    const detail = players[matches[0]];
     res.render('players_detail', { data: detail });
   } else {
     res.status(404).send('データが見つかりません。');
@@ -218,19 +219,12 @@ app.get("/players/:id", (req, res) => {
 });
 
 app.post("/players/delete/:id", (req, res) => {
-  let number = 0;
-  let target = -1;
-  for (let row of players) {
-    if (req.params.id == "" + row.id) {
-      target = number;
-    }
-    number += 1;
-  }
-  if (target == -1) {
-    res.status(404).send('データが見つかりません。');
-  } else {
-    players.splice(target, 1);
+  const matches = findRows(players, req.params.id);
+  if (matches.length == 1) {
+    players.splice(matches[0], 1);
     res.redirect('/players');
+  } else {
+    res.status(404).send('データが見つかりません。');
   }
 });
 
@@ -246,13 +240,9 @@ app.post("/players", (req, res) => {
 });
 
 app.get("/players/edit/:id", (req, res) => {
-  let detail;
-  for (let row of players) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(players, req.params.id);
+  if (matches.length == 1) {
+    const detail = players[matches[0]];
     res.render('players_edit', { data: detail });
   } else {
     res.status(404).send('データが見つかりません。');
@@ -260,13 +250,9 @@ app.get("/players/edit/:id", (req, res) => {
 });
 
 app.post("/players/update/:id", (req, res) => {
-  let detail;
-  for (let row of players) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(players, req.params.id);
+  if (matches.length == 1) {
+    const detail = players[matches[0]];
     detail.name = req.body.name;
     detail.team = req.body.team;
     detail.position = req.body.position;
@@ -292,13 +278,9 @@ app.get("/tasks/create", (req, res) => {
 });
 
 app.get("/tasks/:id", (req, res) => {
-  let detail;
-  for (let row of tasks) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(tasks, req.params.id);
+  if (matches.length == 1) {
+    const detail = tasks[matches[0]];
     res.render('tasks_detail', { data: detail });
   } else {
     res.status(404).send('データが見つかりません。');
@@ -306,19 +288,12 @@ app.get("/tasks/:id", (req, res) => {
 });
 
 app.post("/tasks/delete/:id", (req, res) => {
-  let number = 0;
-  let target = -1;
-  for (let row of tasks) {
-    if (req.params.id == "" + row.id) {
-      target = number;
-    }
-    number += 1;
-  }
-  if (target == -1) {
-    res.status(404).send('データが見つかりません。');
-  } else {
-    tasks.splice(target, 1);
+  const matches = findRows(tasks, req.params.id);
+  if (matches.length == 1) {
+    tasks.splice(matches[0], 1);
     res.redirect('/tasks');
+  } else {
+    res.status(404).send('データが見つかりません。');
   }
 });
 
@@ -334,13 +309,9 @@ app.post("/tasks", (req, res) => {
 });
 
 app.get("/tasks/edit/:id", (req, res) => {
-  let detail;
-  for (let row of tasks) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(tasks, req.params.id);
+  if (matches.length == 1) {
+    const detail = tasks[matches[0]];
     res.render('tasks_edit', { data: detail });
   } else {
     res.status(404).send('データが見つかりません。');
@@ -348,13 +319,9 @@ app.get("/tasks/edit/:id", (req, res) => {
 });
 
 app.post("/tasks/update/:id", (req, res) => {
-  let detail;
-  for (let row of tasks) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(tasks, req.params.id);
+  if (matches.length == 1) {
+    const detail = tasks[matches[0]];
     detail.title = req.body.title;
     detail.subject = req.body.subject;
     detail.dueDate = req.body.dueDate;
@@ -380,13 +347,9 @@ app.get("/songs/create", (req, res) => {
 });
 
 app.get("/songs/:id", (req, res) => {
-  let detail;
-  for (let row of songs) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(songs, req.params.id);
+  if (matches.length == 1) {
+    const detail = songs[matches[0]];
     res.render('songs_detail', { data: detail });
   } else {
     res.status(404).send('データが見つかりません。');
@@ -394,19 +357,12 @@ app.get("/songs/:id", (req, res) => {
 });
 
 app.post("/songs/delete/:id", (req, res) => {
-  let number = 0;
-  let target = -1;
-  for (let row of songs) {
-    if (req.params.id == "" + row.id) {
-      target = number;
-    }
-    number += 1;
-  }
-  if (target == -1) {
-    res.status(404).send('データが見つかりません。');
-  } else {
-    songs.splice(target, 1);
+  const matches = findRows(songs, req.params.id);
+  if (matches.length == 1) {
+    songs.splice(matches[0], 1);
     res.redirect('/songs');
+  } else {
+    res.status(404).send('データが見つかりません。');
   }
 });
 
@@ -422,13 +378,9 @@ app.post("/songs", (req, res) => {
 });
 
 app.get("/songs/edit/:id", (req, res) => {
-  let detail;
-  for (let row of songs) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(songs, req.params.id);
+  if (matches.length == 1) {
+    const detail = songs[matches[0]];
     res.render('songs_edit', { data: detail });
   } else {
     res.status(404).send('データが見つかりません。');
@@ -436,13 +388,9 @@ app.get("/songs/edit/:id", (req, res) => {
 });
 
 app.post("/songs/update/:id", (req, res) => {
-  let detail;
-  for (let row of songs) {
-    if (req.params.id == "" + row.id) {
-      detail = row;
-    }
-  }
-  if (detail) {
+  const matches = findRows(songs, req.params.id);
+  if (matches.length == 1) {
+    const detail = songs[matches[0]];
     detail.title = req.body.title;
     detail.artist = req.body.artist;
     detail.album = req.body.album;
