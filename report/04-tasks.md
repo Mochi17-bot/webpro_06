@@ -35,7 +35,9 @@
 
 起動時は配列 `tasks` を空にし、`nextTaskId` を1に設定する。登録時はこのIDと `req.body` の各項目を `push()` で追加し、`nextTaskId` を1増やす。削除しても起動中はIDを再利用しない。必須入力はフォームの `required` で指定する。
 
-URLのIDを `Number()` で数値に変換し、配列 `tasks` から同じIDの行を探す。詳細と編集ではその行を表示し、更新では入力値を各項目に代入する。削除では一致した行の位置 `i` を使って `tasks.splice(i, 1)` で1件取り除く。対象がない場合は何も変更せず一覧へ戻る。
+京葉線の `keiyo2` と同様に、`findRows(tasks, req.params.id)` で対象の位置を調べる。関数はURLのIDを `Number()` で数値に変換し、IDが一致した行の位置を配列 `matches` に入れて返す。
+
+一致する行が1件のとき、詳細画面と編集画面には `tasks[matches[0]]` を渡す。更新では `number` に `matches[0]` を代入し、`tasks[number].title = req.body.title` のように4項目を直接書き換える。削除では `tasks.splice(matches[0], 1)` で1件取り除く。一致する行が1件でない場合は何も変更せず一覧に戻る。
 
 3システムの[共通のページ遷移図](03-players.md#共通のページ遷移図)と[実装の理由](03-players.md#3システム共通の実装と設計理由)はサッカー選手管理の開発者向け仕様書に掲載する。
 
