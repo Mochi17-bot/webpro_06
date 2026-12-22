@@ -97,4 +97,6 @@ IDの重複を防ぐため、アプリごとに次のIDを変数に保存する�
 
 ---
 
-[GitHubリポジトリ](https://github.com/Mochi17-bot/webpro_06) ・ [仕様書一覧](../README.md)
+ソースコードのURL　<https://github.com/Mochi17-bot/webpro_06>
+
+[仕様書一覧](../README.md)

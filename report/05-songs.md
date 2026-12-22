@@ -41,4 +41,6 @@
 
 ---
 
-[GitHubリポジトリ](https://github.com/Mochi17-bot/webpro_06) ・ [仕様書一覧](../README.md)
+ソースコードのURL　<https://github.com/Mochi17-bot/webpro_06>
+
+[仕様書一覧](../README.md)
