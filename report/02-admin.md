@@ -6,8 +6,12 @@ Node.js と npm を用意し、リポジトリのフォルダで次を実行す�
 
 ```sh
 npm install
-node app5.js
+node report.js
 ```
+
+提出用の [report.js](../report.js) を起動すると、3つのアプリを利用できる。登録画面のHTMLは `report-public/`、一覧・詳細・編集画面のEJSは `views/` にある。
+
+授業用の [app5.js](../app5.js) もポート8080を使う。切り替えるときは起動中のサーバーを Control+C で停止してから、提出用は `node report.js`、授業用は `node app5.js` で起動する。
 
 ## 動作確認と停止
 
