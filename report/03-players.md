@@ -14,17 +14,17 @@
 
 ## 画面と処理
 
-[report.js](../report.js) の配列 `players` でデータを管理する。`{id}` は一覧に表示する選手のID。最初の登録後は `/players/1` で詳細を表示できる。
+[report.js](../report.js) の配列 `players` でデータを管理する。`{number}` は0から始まる配列の位置。最初の登録後は `/players/0` で詳細を表示できる。
 
 | 操作 | メソッド | URL | 結果 |
 |---|---|---|---|
 | 一覧 | GET | `/players` | 一覧を表示 |
-| 詳細 | GET | `/players/{id}` | 指定したデータの詳細を表示 |
+| 詳細 | GET | `/players/{number}` | 指定したデータの詳細を表示 |
 | 新規登録画面 | GET | `/players/create` | `/public/players_new.html` に移動 |
 | 登録 | POST | `/players` | 配列に追加し、一覧へリダイレクト |
-| 編集画面 | GET | `/players/edit/{id}` | 現在の値を入れたフォームを表示 |
-| 更新 | POST | `/players/update/{id}` | 配列の該当データを更新し、一覧へ戻る |
-| 削除 | POST | `/players/delete/{id}` | 配列から該当データを削除し、一覧へ戻る |
+| 編集画面 | GET | `/players/edit/{number}` | 現在の値を入れたフォームを表示 |
+| 更新 | POST | `/players/update/{number}` | 配列の該当データを更新し、一覧へ戻る |
+| 削除 | POST | `/players/delete/{number}` | 配列から該当データを削除し、一覧へ戻る |
 
 - [一覧](../views/players.ejs)で選手名をクリックすると[詳細](../views/players_detail.ejs)を表示する。
 - 「新規登録」から[登録フォーム](../report-public/players_new.html)を開く。「登録」で入力内容を追加し、「一覧へ戻る」では登録せずに戻る。
@@ -37,23 +37,23 @@
 
 第9回9ページの京葉線の例に合わせ、詳細と編集では `players[number]` を画面に渡す。更新は第10回17ページのように `players[number].name = req.body.name` の形で4項目に直接代入する。削除は第10回16ページの `splice` を使い、`players.splice(number, 1)` で1件取り除く。
 
-URLには登録時のIDを使う。削除で配列の位置が変わるため、`getNumber` でIDが一致する行の現在の位置を調べる。見つからない場合は配列の長さを返す。この位置にデータはないため、何も変更せず一覧へ戻る。
+第10回19ページと同じく、一覧の先頭から順にリンクの番号を付ける。詳細と編集では `req.params.number` を配列の添字に使う。削除すると後ろの行が前に詰まるため、番号は一覧を表示するたびに付け直す。
 
 ## 共通のページ遷移図
 
-第5回4ページと第8回28ページの書き方で、3つのアプリに共通する操作を示す。図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`{id}` は一覧に表示するID。
+第5回4ページと第8回28ページの書き方で、3つのアプリに共通する操作を示す。図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`{number}` は0から始まる配列の位置。
 
 ```mermaid
 stateDiagram-v2
     [*] --> L
     L : 一覧画面 GET /{resource}
-    D : 詳細画面 GET /{resource}/{id}
-    E : 編集画面 GET /{resource}/edit/{id}
-    U : 更新処理 POST /{resource}/update/{id}
+    D : 詳細画面 GET /{resource}/{number}
+    E : 編集画面 GET /{resource}/edit/{number}
+    U : 更新処理 POST /{resource}/update/{number}
     C : 新規登録へ移動 GET /{resource}/create
     F : 新規登録画面 GET /public/{resource}_new.html
     S : 登録処理 POST /{resource}
-    X : 削除処理 POST /{resource}/delete/{id}
+    X : 削除処理 POST /{resource}/delete/{number}
 
     L --> D : 選手名・課題名・曲名をクリック
     D --> E : 編集
@@ -72,7 +72,9 @@ stateDiagram-v2
 
 ## 3システム共通の実装と設計理由
 
-削除で配列の位置が変わっても同じデータを編集できるよう、詳細・編集・更新・削除のURLには各データのIDを使う。削除は対象を確認できる詳細画面から行い、URLを開くだけで削除されないようPOSTで送信する。
+詳細と編集の画面には、第10回15・17ページの例に合わせて配列の位置を `id`、該当データを `data` として渡す。フォームの送信先には配列の位置を使い、第7回28ページの `hidden` を使って登録時のID（`data.id`）を送る。別の画面で行が削除された場合に誤操作を防ぐため、更新・削除時にその位置のIDが一致しなければ、変更せず一覧へ戻る。
+
+削除は対象を確認できる詳細画面から行い、URLを開くだけで削除されないようPOSTで送信する。
 
 登録・更新・削除の後は `res.redirect()` で一覧に戻る。登録後に一覧を再読み込みしても、同じ内容は再登録されない。
 

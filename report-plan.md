@@ -11,32 +11,32 @@
 | 操作 | メソッド | URL |
 |---|---|---|
 | 一覧を表示 | GET | `/{resource}` |
-| 詳細を表示 | GET | `/{resource}/{id}` |
+| 詳細を表示 | GET | `/{resource}/{number}` |
 | 追加画面を表示 | GET | `/{resource}/create` |
 | 登録 | POST | `/{resource}` |
-| 変更画面を表示 | GET | `/{resource}/edit/{id}` |
-| 更新 | POST | `/{resource}/update/{id}` |
-| 削除 | POST | `/{resource}/delete/{id}` |
+| 変更画面を表示 | GET | `/{resource}/edit/{number}` |
+| 更新 | POST | `/{resource}/update/{number}` |
+| 削除 | POST | `/{resource}/delete/{number}` |
 
 `{resource}` は `players`、`tasks`、`songs` のいずれか。登録・更新・削除の後は一覧へリダイレクトする。
 
-URLには一覧のIDを使う。対象のIDが見つからない場合は一覧へ戻る。起動時は各アプリの配列を空にし、次のIDを1に設定する。IDは登録するたびに1増やす。削除しても残りのIDは変わらず、起動中は削除したIDを再利用しない。
+URLには0から始まる配列の位置を使う。更新・削除はフォームから送ったIDとその位置にあるデータのIDが一致するときだけ行う。起動時は各アプリの配列を空にし、次のIDを1に設定する。IDは登録するたびに1増やす。削除しても残りのIDは変わらず、起動中は削除したIDを再利用しない。
 
 ### 3つのアプリ共通のページ遷移図
 
-図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`{id}` は一覧に表示するID。
+図の `{resource}` は、サッカー選手管理では `players`、課題管理では `tasks`、好きな曲管理では `songs` を表す。`{number}` は0から始まる配列の位置。
 
 ```mermaid
 stateDiagram-v2
     [*] --> L
     L : 一覧画面 GET /{resource}
-    D : 詳細画面 GET /{resource}/{id}
-    E : 編集画面 GET /{resource}/edit/{id}
-    U : 更新処理 POST /{resource}/update/{id}
+    D : 詳細画面 GET /{resource}/{number}
+    E : 編集画面 GET /{resource}/edit/{number}
+    U : 更新処理 POST /{resource}/update/{number}
     C : 新規登録へ移動 GET /{resource}/create
     F : 新規登録画面 GET /public/{resource}_new.html
     S : 登録処理 POST /{resource}
-    X : 削除処理 POST /{resource}/delete/{id}
+    X : 削除処理 POST /{resource}/delete/{number}
 
     L --> D : 選手名・課題名・曲名をクリック
     D --> E : 編集

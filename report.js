@@ -7,15 +7,6 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/report-public"));
 app.use(express.urlencoded({ extended: true }));
 
-function getNumber(data, id) {
-  for (let i = 0; i < data.length; i++) {
-    if (data[i].id == id) {
-      return i;
-    }
-  }
-  return data.length;
-}
-
 let players = [];
 let nextPlayerId = 1;
 
@@ -27,20 +18,22 @@ app.get("/players/create", (req, res) => {
   res.redirect('/public/players_new.html');
 });
 
-app.get("/players/:id", (req, res) => {
-  const number = getNumber(players, Number(req.params.id));
+app.get("/players/:number", (req, res) => {
+  const number = req.params.number;
   const detail = players[number];
   if (detail) {
-    res.render('players_detail', { data: detail });
+    res.render('players_detail', { id: number, data: detail });
   } else {
     res.redirect('/players');
   }
 });
 
-app.post("/players/delete/:id", (req, res) => {
-  const number = getNumber(players, Number(req.params.id));
+app.post("/players/delete/:number", (req, res) => {
+  const number = req.params.number;
   if (players[number]) {
-    players.splice(number, 1);
+    if (players[number].id == Number(req.body.id)) {
+      players.splice(number, 1);
+    }
   }
   res.redirect('/players');
 });
@@ -56,23 +49,25 @@ app.post("/players", (req, res) => {
   res.redirect('/players');
 });
 
-app.get("/players/edit/:id", (req, res) => {
-  const number = getNumber(players, Number(req.params.id));
+app.get("/players/edit/:number", (req, res) => {
+  const number = req.params.number;
   const detail = players[number];
   if (detail) {
-    res.render('players_edit', { data: detail });
+    res.render('players_edit', { id: number, data: detail });
   } else {
     res.redirect('/players');
   }
 });
 
-app.post("/players/update/:id", (req, res) => {
-  const number = getNumber(players, Number(req.params.id));
+app.post("/players/update/:number", (req, res) => {
+  const number = req.params.number;
   if (players[number]) {
-    players[number].name = req.body.name;
-    players[number].team = req.body.team;
-    players[number].position = req.body.position;
-    players[number].number = req.body.number;
+    if (players[number].id == Number(req.body.id)) {
+      players[number].name = req.body.name;
+      players[number].team = req.body.team;
+      players[number].position = req.body.position;
+      players[number].number = req.body.number;
+    }
   }
   res.redirect('/players');
 });
@@ -88,20 +83,22 @@ app.get("/tasks/create", (req, res) => {
   res.redirect('/public/tasks_new.html');
 });
 
-app.get("/tasks/:id", (req, res) => {
-  const number = getNumber(tasks, Number(req.params.id));
+app.get("/tasks/:number", (req, res) => {
+  const number = req.params.number;
   const detail = tasks[number];
   if (detail) {
-    res.render('tasks_detail', { data: detail });
+    res.render('tasks_detail', { id: number, data: detail });
   } else {
     res.redirect('/tasks');
   }
 });
 
-app.post("/tasks/delete/:id", (req, res) => {
-  const number = getNumber(tasks, Number(req.params.id));
+app.post("/tasks/delete/:number", (req, res) => {
+  const number = req.params.number;
   if (tasks[number]) {
-    tasks.splice(number, 1);
+    if (tasks[number].id == Number(req.body.id)) {
+      tasks.splice(number, 1);
+    }
   }
   res.redirect('/tasks');
 });
@@ -117,23 +114,25 @@ app.post("/tasks", (req, res) => {
   res.redirect('/tasks');
 });
 
-app.get("/tasks/edit/:id", (req, res) => {
-  const number = getNumber(tasks, Number(req.params.id));
+app.get("/tasks/edit/:number", (req, res) => {
+  const number = req.params.number;
   const detail = tasks[number];
   if (detail) {
-    res.render('tasks_edit', { data: detail });
+    res.render('tasks_edit', { id: number, data: detail });
   } else {
     res.redirect('/tasks');
   }
 });
 
-app.post("/tasks/update/:id", (req, res) => {
-  const number = getNumber(tasks, Number(req.params.id));
+app.post("/tasks/update/:number", (req, res) => {
+  const number = req.params.number;
   if (tasks[number]) {
-    tasks[number].title = req.body.title;
-    tasks[number].subject = req.body.subject;
-    tasks[number].dueDate = req.body.dueDate;
-    tasks[number].status = req.body.status;
+    if (tasks[number].id == Number(req.body.id)) {
+      tasks[number].title = req.body.title;
+      tasks[number].subject = req.body.subject;
+      tasks[number].dueDate = req.body.dueDate;
+      tasks[number].status = req.body.status;
+    }
   }
   res.redirect('/tasks');
 });
@@ -149,20 +148,22 @@ app.get("/songs/create", (req, res) => {
   res.redirect('/public/songs_new.html');
 });
 
-app.get("/songs/:id", (req, res) => {
-  const number = getNumber(songs, Number(req.params.id));
+app.get("/songs/:number", (req, res) => {
+  const number = req.params.number;
   const detail = songs[number];
   if (detail) {
-    res.render('songs_detail', { data: detail });
+    res.render('songs_detail', { id: number, data: detail });
   } else {
     res.redirect('/songs');
   }
 });
 
-app.post("/songs/delete/:id", (req, res) => {
-  const number = getNumber(songs, Number(req.params.id));
+app.post("/songs/delete/:number", (req, res) => {
+  const number = req.params.number;
   if (songs[number]) {
-    songs.splice(number, 1);
+    if (songs[number].id == Number(req.body.id)) {
+      songs.splice(number, 1);
+    }
   }
   res.redirect('/songs');
 });
@@ -178,23 +179,25 @@ app.post("/songs", (req, res) => {
   res.redirect('/songs');
 });
 
-app.get("/songs/edit/:id", (req, res) => {
-  const number = getNumber(songs, Number(req.params.id));
+app.get("/songs/edit/:number", (req, res) => {
+  const number = req.params.number;
   const detail = songs[number];
   if (detail) {
-    res.render('songs_edit', { data: detail });
+    res.render('songs_edit', { id: number, data: detail });
   } else {
     res.redirect('/songs');
   }
 });
 
-app.post("/songs/update/:id", (req, res) => {
-  const number = getNumber(songs, Number(req.params.id));
+app.post("/songs/update/:number", (req, res) => {
+  const number = req.params.number;
   if (songs[number]) {
-    songs[number].title = req.body.title;
-    songs[number].artist = req.body.artist;
-    songs[number].album = req.body.album;
-    songs[number].genre = req.body.genre;
+    if (songs[number].id == Number(req.body.id)) {
+      songs[number].title = req.body.title;
+      songs[number].artist = req.body.artist;
+      songs[number].album = req.body.album;
+      songs[number].genre = req.body.genre;
+    }
   }
   res.redirect('/songs');
 });
