@@ -7,16 +7,15 @@
 <body>
   <h2><%= data.name %>の編集</h2>
   <form action="/players/update/<%= id %>" method="POST">
-    <input type="hidden" name="id" value="<%= data.id %>">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
-      <tr><td>選手名</td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
-      <tr><td>所属チーム</td><td><input type="text" name="team" id="team" value="<%= data.team %>" required></td></tr>
-      <tr><td>ポジション</td><td><input type="text" name="position" id="position" value="<%= data.position %>" required></td></tr>
-      <tr><td>背番号</td><td><input type="text" name="number" id="number" value="<%= data.number %>" required></td></tr>
+      <tr><td>選手名</td><td><input type="text" name="name" id="name" value="<%= data.name %>"></td></tr>
+      <tr><td>所属チーム</td><td><input type="text" name="team" id="team" value="<%= data.team %>"></td></tr>
+      <tr><td>ポジション</td><td><input type="text" name="position" id="position" value="<%= data.position %>"></td></tr>
+      <tr><td>背番号</td><td><input type="text" name="number" id="number" value="<%= data.number %>"></td></tr>
     </table>
     <input type="submit" value="更新">
   </form>
-  <p><a href="/players/<%= id %>">詳細に戻る</a></p>
+  <p><a href="/players">一覧へ戻る</a></p>
 </body>
 </html>
