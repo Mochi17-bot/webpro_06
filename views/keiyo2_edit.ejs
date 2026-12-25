@@ -6,17 +6,17 @@
 </head>
 <body>
   <h2><%= data.name %>の編集</h2>
-  <form action="/keiyo2/update/<%= data.id %>" method="POST">
+  <form action="/keiyo2/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
-      <tr><td>駅コード</td><td><input type="text" name="code" id="code" value="<%= data.code %>" required></td></tr>
-      <tr><td>駅名</td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>駅コード</td><td><input type="text" name="code" id="code" value="<%= data.code %>"></td></tr>
+      <tr><td>駅名</td><td><input type="text" name="name" id="name" value="<%= data.name %>"></td></tr>
       <tr><td>乗り換え線</td><td><input type="text" name="change" id="change" value="<%= data.change %>"></td></tr>
-      <tr><td>乗降客数</td><td><input type="text" name="passengers" id="passengers" value="<%= data.passengers %>" required></td></tr>
-      <tr><td>東京駅からの距離 (km)</td><td><input type="text" name="distance" id="distance" value="<%= data.distance %>" required></td></tr>
+      <tr><td>乗降客数</td><td><input type="text" name="passengers" id="passengers" value="<%= data.passengers %>"></td></tr>
+      <tr><td>東京駅からの距離 (km)</td><td><input type="text" name="distance" id="distance" value="<%= data.distance %>"></td></tr>
     </table>
     <input type="submit" value="更新">
   </form>
-  <p><a href="/keiyo2/<%= data.id %>">駅の詳細に戻る</a></p>
+  <p><a href="/keiyo2">一覧へ戻る</a></p>
 </body>
 </html>

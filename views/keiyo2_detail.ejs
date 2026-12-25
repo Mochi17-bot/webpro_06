@@ -15,10 +15,8 @@
     <tr><td>乗降客数</td><td><%= data.passengers %> 人</td></tr>
     <tr><td>東京駅からの距離</td><td><%= data.distance %> km</td></tr>
   </table>
-  <p><a href="/keiyo2/edit/<%= data.id %>">編集</a></p>
-  <form action="/keiyo2/delete/<%= data.id %>" method="POST">
-    <input type="submit" value="この駅を削除">
-  </form>
-  <p><a href="/keiyo2">駅一覧に戻る</a></p>
+  <p><a href="/keiyo2/edit/<%= id %>">編集</a></p>
+  <p><a href="/keiyo2/delete/<%= id %>">削除</a></p>
+  <p><a href="/keiyo2">一覧へ戻る</a></p>
 </body>
 </html>
