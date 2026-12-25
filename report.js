@@ -7,7 +7,11 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/report-public"));
 app.use(express.urlencoded({ extended: true }));
 
-let players = [];
+let players = [
+  { id: 1, name: "佐藤 翔", team: "幕張FC", position: "FW", number: "9" },
+  { id: 2, name: "鈴木 蓮", team: "千葉ユナイテッド", position: "MF", number: "8" },
+  { id: 3, name: "高橋 悠", team: "浦安SC", position: "GK", number: "1" },
+];
 
 app.get("/players", (req, res) => {
   res.render('players', { data: players });
@@ -54,7 +58,11 @@ app.post("/players/update/:number", (req, res) => {
   res.redirect('/players');
 });
 
-let tasks = [];
+let tasks = [
+  { id: 1, title: "仕様書の作成", subject: "Webプログラミング", dueDate: "1月10日", status: "作成中" },
+  { id: 2, title: "練習問題", subject: "線形代数", dueDate: "1月12日", status: "未着手" },
+  { id: 3, title: "英文要約", subject: "英語", dueDate: "1月15日", status: "完了" },
+];
 
 app.get("/tasks", (req, res) => {
   res.render('tasks', { data: tasks });
@@ -101,7 +109,11 @@ app.post("/tasks/update/:number", (req, res) => {
   res.redirect('/tasks');
 });
 
-let songs = [];
+let songs = [
+  { id: 1, title: "群青", artist: "YOASOBI", album: "THE BOOK", genre: "J-POP" },
+  { id: 2, title: "青と夏", artist: "Mrs. GREEN APPLE", album: "Attitude", genre: "ロック" },
+  { id: 3, title: "花束", artist: "back number", album: "スーパースター", genre: "J-POP" },
+];
 
 app.get("/songs", (req, res) => {
   res.render('songs', { data: songs });
