@@ -68,7 +68,7 @@ stateDiagram-v2
 
 ### 新規登録
 
-`GET /songs/create` は `/public/songs_new.html` に転送する。ブラウザは転送先をGETで取得し、空のフォームを表示する。各入力欄の右にはデータ項目名を英語で表示する。
+`GET /songs/create` は `/public/songs_new.html` に転送する。ブラウザは転送先をGETで取得し、空のフォームを表示する。入力欄の右に、上から順に「曲名」「アーティスト名」「アルバム名」「ジャンル」と表示する。
 
 `POST /songs` は `songs.length + 1` を表示用IDとし、`req.body` から受け取った4項目と一緒に `push()` で配列の末尾に追加する。`res.render()` で追加後の一覧を表示するため、フォームを再送信すると同じ内容が再び登録される。
 
