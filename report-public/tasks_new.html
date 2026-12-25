@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <title>課題の新規登録</title>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
 </head>
 <body>
-  <h2>課題の新規登録</h2>
-  <form action="/tasks" method="POST">
-    <p><label for="title">課題名</label> <input type="text" name="title" id="title" required></p>
-    <p><label for="subject">授業名</label> <input type="text" name="subject" id="subject" required></p>
-    <p><label for="dueDate">提出期限</label> <input type="text" name="dueDate" id="dueDate" required></p>
-    <p><label for="status">進捗</label> <input type="text" name="status" id="status" required></p>
-    <input type="submit" value="登録">
-  </form>
+    <form action="/tasks" method="POST">
+        <input type="text" name="title" id="title" required>
+        <label for="title">title:</label><br>
+        <input type="text" name="subject" id="subject" required>
+        <label for="subject">subject:</label><br>
+        <input type="text" name="dueDate" id="dueDate" required>
+        <label for="dueDate">dueDate:</label><br>
+        <input type="text" name="status" id="status" required>
+        <label for="status">status:</label><br>
+        <input type="submit" value="登録">
+    </form>
 </body>
 </html>

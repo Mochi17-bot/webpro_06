@@ -1,21 +1,20 @@
-<!DOCTYPE html>
-<html lang="ja">
+<!Doctype html>
+<html>
 <head>
   <meta charset="utf-8">
-  <title><%= data.title %>の詳細</title>
+  <title><%= data.title %></title>
 </head>
 <body>
   <h2><%= data.title %>の詳細</h2>
   <table>
     <tr><th>項目</th><th>データ</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
     <tr><td>課題名</td><td><%= data.title %></td></tr>
     <tr><td>授業名</td><td><%= data.subject %></td></tr>
     <tr><td>提出期限</td><td><%= data.dueDate %></td></tr>
     <tr><td>進捗</td><td><%= data.status %></td></tr>
   </table>
-  <p><a href="/tasks/edit/<%= id %>">編集</a></p>
-  <p><a href="/tasks/delete/<%= id %>">削除</a></p>
-  <p><a href="/tasks">一覧へ戻る</a></p>
+  <a href="/tasks/edit/<%= id %>">編集</a>
+  <a href="/tasks/delete/<%= id %>">削除</a>
+  <a href="/tasks">課題一覧に戻る</a>
 </body>
 </html>

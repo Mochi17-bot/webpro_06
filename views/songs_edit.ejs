@@ -1,21 +1,21 @@
-<!DOCTYPE html>
-<html lang="ja">
+<!Doctype html>
+<html>
 <head>
   <meta charset="utf-8">
-  <title><%= data.title %>の編集</title>
+  <title><%= data.title %></title>
 </head>
 <body>
   <h2><%= data.title %>の編集</h2>
   <form action="/songs/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
-      <tr><td>曲名</td><td><input type="text" name="title" id="title" value="<%= data.title %>"></td></tr>
-      <tr><td>アーティスト名</td><td><input type="text" name="artist" id="artist" value="<%= data.artist %>"></td></tr>
-      <tr><td>アルバム名</td><td><input type="text" name="album" id="album" value="<%= data.album %>"></td></tr>
-      <tr><td>ジャンル</td><td><input type="text" name="genre" id="genre" value="<%= data.genre %>"></td></tr>
+      <tr><td>曲名</td><td><input type="text" name="title" value="<%= data.title %>"></td></tr>
+      <tr><td>アーティスト名</td><td><input type="text" name="artist" value="<%= data.artist %>"></td></tr>
+      <tr><td>アルバム名</td><td><input type="text" name="album" value="<%= data.album %>"></td></tr>
+      <tr><td>ジャンル</td><td><input type="text" name="genre" value="<%= data.genre %>"></td></tr>
     </table>
-    <input type="submit" value="更新">
+    <input type="submit" value="登録">
   </form>
-  <p><a href="/songs">一覧へ戻る</a></p>
+  <a href="/songs/">曲一覧に戻る</a>
 </body>
 </html>

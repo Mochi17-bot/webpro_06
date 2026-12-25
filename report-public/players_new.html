@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <title>選手の新規登録</title>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
 </head>
 <body>
-  <h2>選手の新規登録</h2>
-  <form action="/players" method="POST">
-    <p><label for="name">選手名</label> <input type="text" name="name" id="name" required></p>
-    <p><label for="team">所属チーム</label> <input type="text" name="team" id="team" required></p>
-    <p><label for="position">ポジション</label> <input type="text" name="position" id="position" required></p>
-    <p><label for="number">背番号</label> <input type="text" name="number" id="number" required></p>
-    <input type="submit" value="登録">
-  </form>
+    <form action="/players" method="POST">
+        <input type="text" name="name" id="name" required>
+        <label for="name">name:</label><br>
+        <input type="text" name="team" id="team" required>
+        <label for="team">team:</label><br>
+        <input type="text" name="position" id="position" required>
+        <label for="position">position:</label><br>
+        <input type="text" name="number" id="number" required>
+        <label for="number">number:</label><br>
+        <input type="submit" value="登録">
+    </form>
 </body>
 </html>

@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <title>曲の新規登録</title>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
 </head>
 <body>
-  <h2>曲の新規登録</h2>
-  <form action="/songs" method="POST">
-    <p><label for="title">曲名</label> <input type="text" name="title" id="title" required></p>
-    <p><label for="artist">アーティスト名</label> <input type="text" name="artist" id="artist" required></p>
-    <p><label for="album">アルバム名</label> <input type="text" name="album" id="album"></p>
-    <p><label for="genre">ジャンル</label> <input type="text" name="genre" id="genre"></p>
-    <input type="submit" value="登録">
-  </form>
+    <form action="/songs" method="POST">
+        <input type="text" name="title" id="title" required>
+        <label for="title">title:</label><br>
+        <input type="text" name="artist" id="artist" required>
+        <label for="artist">artist:</label><br>
+        <input type="text" name="album" id="album">
+        <label for="album">album:</label><br>
+        <input type="text" name="genre" id="genre">
+        <label for="genre">genre:</label><br>
+        <input type="submit" value="登録">
+    </form>
 </body>
 </html>
