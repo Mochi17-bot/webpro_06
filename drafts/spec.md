@@ -2,7 +2,7 @@
 
 ## 概要
 
-[report.js](report.js) でサッカー選手、課題、好きな曲を管理する。3つのシステムで一覧から詳細を開く操作と、追加・変更・削除の手順を統一する。
+[report.js](../report.js) でサッカー選手、課題、好きな曲を管理する。3つのシステムで一覧から詳細を開く操作と、追加・変更・削除の手順を統一する。
 
 ## データ構造
 
@@ -10,9 +10,9 @@
 
 | システム | 配列名 | 入力項目（すべて文字列） |
 |---|---|---|
-| [サッカー選手管理](report/03-players.md) | `players` | 選手名 `name`、所属チーム `team`、ポジション `position`、背番号 `number` |
-| [課題管理](report/04-tasks.md) | `tasks` | 課題名 `title`、授業名 `subject`、提出期限 `dueDate`、進捗 `status` |
-| [好きな曲管理](report/05-songs.md) | `songs` | 曲名 `title`、アーティスト名 `artist`、アルバム名 `album`、ジャンル `genre` |
+| [サッカー選手管理](../report/03-players.md) | `players` | 選手名 `name`、所属チーム `team`、ポジション `position`、背番号 `number` |
+| [課題管理](../report/04-tasks.md) | `tasks` | 課題名 `title`、授業名 `subject`、提出期限 `dueDate`、進捗 `status` |
+| [好きな曲管理](../report/05-songs.md) | `songs` | 曲名 `title`、アーティスト名 `artist`、アルバム名 `album`、ジャンル `genre` |
 
 新規登録ではアルバム名とジャンルのみ省略できる。提出期限は「12月25日」のように文字列で入力する。編集画面では必須入力の指定はない。
 

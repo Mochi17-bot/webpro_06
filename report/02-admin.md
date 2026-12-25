@@ -37,7 +37,7 @@ node report.js
 | `node` または `npm` が見つからない | Node.js と npm のインストールを確認し、ターミナルを開き直す。 |
 | `report.js` が見つからない | ファイルのあるフォルダに移動し、`node report.js` を実行する。 |
 | `express` または `ejs` が見つからない | `package.json` のあるフォルダで `npm install` を実行してから起動し直す。 |
-| `EADDRINUSE` と表示される | ポート8080を使用中のサーバーを確認する。授業用の `app5.js` を起動している場合は、そのターミナルで Control+C を押して停止してから `report.js` を起動する。 |
+| `EADDRINUSE` と表示される | ポート8080を使用中のサーバーを確認する。授業用の [practice/app5.js](../practice/app5.js) を起動している場合は、そのターミナルで Control+C を押して停止し、リポジトリ直下で `node report.js` を実行する。 |
 | ブラウザで `Cannot GET /` と表示される | 上の表から末尾にシステム名が付いたURLを開く。 |
 
 ## 終了方法
